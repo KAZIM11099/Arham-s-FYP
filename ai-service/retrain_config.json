@@ -1,0 +1,10 @@
+{
+  "minimum_labels": 20,
+  "minimum_per_class": 5,
+  "admin_sample_weight": 1.0,
+  "original_pr_auc_drop": 0.01,
+  "shifted_pr_auc_drop": 0.015,
+  "fpr_rise": 0.01,
+  "admin_holdout_pr_auc_drop": 0.0,
+  "admin_holdout_seed": 777
+}

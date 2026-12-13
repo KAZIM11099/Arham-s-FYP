@@ -1,0 +1,10 @@
+{
+  "before": {
+    "rulesFprAt030": 0.106,
+    "combinedPolicyRecallAt060": 0.9
+  },
+  "after": {
+    "rulesFprAt030": 0.006,
+    "combinedPolicyRecallAt060": 0.9
+  }
+}

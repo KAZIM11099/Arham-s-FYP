@@ -1,0 +1,88 @@
+.field {
+  display: grid;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.field-label {
+  color: #344542;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.68rem 0.82rem;
+  border: 1px solid #d5e0dc;
+  border-radius: var(--radius-control);
+  outline: none;
+  color: var(--color-text);
+  background: #fff;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #a0aca8;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: #b7c9c2;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(23 107 91 / 10%);
+}
+
+.input-error {
+  border-color: var(--color-trust-red);
+}
+
+.field-error {
+  color: var(--color-trust-red);
+  font-size: 0.74rem;
+}
+
+.textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+}
+
+.filter-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.filter-field label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.filter-field .input,
+.filter-field .select {
+  min-height: 40px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+}

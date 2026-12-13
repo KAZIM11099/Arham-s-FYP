@@ -1,0 +1,818 @@
+{
+  "version": "1.1.0",
+  "trained_at": "2026-12-12T23:09:14.984746+00:00",
+  "features": {
+    "ato": [
+      "device_changed",
+      "failed_logins_24h",
+      "amount_z",
+      "is_new_receiver"
+    ],
+    "scam_receiver": [
+      "receiver_complaints",
+      "receiver_trust",
+      "receiver_age_days",
+      "amount_z"
+    ],
+    "collusion": [
+      "pair_txn_count",
+      "both_accounts_new",
+      "reciprocal_5star_count",
+      "receiver_other_senders_count"
+    ]
+  },
+  "thresholds": {
+    "otp": 0.3,
+    "hold": 0.6,
+    "block": 0.85
+  },
+  "metrics": {
+    "ato": {
+      "baseline_lr": {
+        "test": {
+          "precision_at_0_5": 0.610236220472441,
+          "recall_at_0_5": 0.9226190476190477,
+          "f1_at_0_5": 0.7345971563981043,
+          "pr_auc": 0.8140682084706282,
+          "roc_auc": 0.9610695084485406,
+          "confusion_matrix_at_0_5": [
+            [
+              2133,
+              99
+            ],
+            [
+              13,
+              155
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.4475920679886686,
+              "recall": 0.9404761904761905,
+              "false_positive_rate": 0.08736559139784947
+            },
+            "0.60": {
+              "precision": 0.6875,
+              "recall": 0.9166666666666666,
+              "false_positive_rate": 0.03136200716845878
+            },
+            "0.85": {
+              "precision": 0.8323353293413174,
+              "recall": 0.8273809523809523,
+              "false_positive_rate": 0.012544802867383513
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "full_takeover": {
+              "count": 83,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 10,
+              "recall": 0.2
+            },
+            "quiet_takeover": {
+              "count": 48,
+              "recall": 1.0
+            },
+            "subtle": {
+              "count": 27,
+              "recall": 0.8148148148148148
+            }
+          }
+        },
+        "shifted": {
+          "precision_at_0_5": 0.4580152671755725,
+          "recall_at_0_5": 0.8571428571428571,
+          "f1_at_0_5": 0.5970149253731343,
+          "pr_auc": 0.7756278504534131,
+          "roc_auc": 0.9401177675371224,
+          "confusion_matrix_at_0_5": [
+            [
+              5154,
+              426
+            ],
+            [
+              60,
+              360
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.2987220447284345,
+              "recall": 0.8904761904761904,
+              "false_positive_rate": 0.15734767025089605
+            },
+            "0.60": {
+              "precision": 0.5517241379310345,
+              "recall": 0.8380952380952381,
+              "false_positive_rate": 0.05125448028673835
+            },
+            "0.85": {
+              "precision": 0.8128654970760234,
+              "recall": 0.6619047619047619,
+              "false_positive_rate": 0.011469534050179211
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "full_takeover": {
+              "count": 180,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 30,
+              "recall": 0.1
+            },
+            "quiet_takeover": {
+              "count": 121,
+              "recall": 0.8512396694214877
+            },
+            "subtle": {
+              "count": 89,
+              "recall": 0.8314606741573034
+            }
+          }
+        }
+      },
+      "calibrated_rf": {
+        "test": {
+          "precision_at_0_5": 0.8241758241758241,
+          "recall_at_0_5": 0.8928571428571429,
+          "f1_at_0_5": 0.8571428571428571,
+          "pr_auc": 0.8202361428287857,
+          "roc_auc": 0.9474886392729134,
+          "confusion_matrix_at_0_5": [
+            [
+              2200,
+              32
+            ],
+            [
+              18,
+              150
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.8031914893617021,
+              "recall": 0.8988095238095238,
+              "false_positive_rate": 0.016577060931899642
+            },
+            "0.60": {
+              "precision": 0.8222222222222222,
+              "recall": 0.8809523809523809,
+              "false_positive_rate": 0.014336917562724014
+            },
+            "0.85": {
+              "precision": 0.8414634146341463,
+              "recall": 0.8214285714285714,
+              "false_positive_rate": 0.011648745519713262
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "full_takeover": {
+              "count": 83,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 10,
+              "recall": 0.1
+            },
+            "quiet_takeover": {
+              "count": 48,
+              "recall": 0.9166666666666666
+            },
+            "subtle": {
+              "count": 27,
+              "recall": 0.8148148148148148
+            }
+          }
+        },
+        "shifted": {
+          "precision_at_0_5": 0.7353629976580797,
+          "recall_at_0_5": 0.7476190476190476,
+          "f1_at_0_5": 0.7414403778040142,
+          "pr_auc": 0.7363935222144025,
+          "roc_auc": 0.906081455879843,
+          "confusion_matrix_at_0_5": [
+            [
+              5466,
+              114
+            ],
+            [
+              106,
+              314
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.6721991701244814,
+              "recall": 0.7714285714285715,
+              "false_positive_rate": 0.028315412186379927
+            },
+            "0.60": {
+              "precision": 0.7506053268765133,
+              "recall": 0.7380952380952381,
+              "false_positive_rate": 0.018458781362007168
+            },
+            "0.85": {
+              "precision": 0.8454258675078864,
+              "recall": 0.638095238095238,
+              "false_positive_rate": 0.00878136200716846
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "full_takeover": {
+              "count": 180,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 30,
+              "recall": 0.0
+            },
+            "quiet_takeover": {
+              "count": 121,
+              "recall": 0.5867768595041323
+            },
+            "subtle": {
+              "count": 89,
+              "recall": 0.7078651685393258
+            }
+          }
+        }
+      },
+      "rf_training_cv_pr_auc": {
+        "fold_scores": [
+          0.8541578909495079,
+          0.8709838896470596,
+          0.8707567408067254,
+          0.8799101701900073,
+          0.828813937210045
+        ],
+        "mean": 0.8609245257606691,
+        "std": 0.018084220705593377
+      },
+      "operational_impact": {
+        "normal_rows": 2232,
+        "fpr_at_0.30": 0.016577060931899642,
+        "fpr_at_0.60": 0.014336917562724014
+      }
+    },
+    "scam_receiver": {
+      "baseline_lr": {
+        "test": {
+          "precision_at_0_5": 0.8306878306878307,
+          "recall_at_0_5": 0.9345238095238095,
+          "f1_at_0_5": 0.8795518207282913,
+          "pr_auc": 0.8710109233051224,
+          "roc_auc": 0.963587002901519,
+          "confusion_matrix_at_0_5": [
+            [
+              2200,
+              32
+            ],
+            [
+              11,
+              157
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.6528925619834711,
+              "recall": 0.9404761904761905,
+              "false_positive_rate": 0.03763440860215054
+            },
+            "0.60": {
+              "precision": 0.8920454545454546,
+              "recall": 0.9345238095238095,
+              "false_positive_rate": 0.008512544802867384
+            },
+            "0.85": {
+              "precision": 0.9299363057324841,
+              "recall": 0.8690476190476191,
+              "false_positive_rate": 0.00492831541218638
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "classic": {
+              "count": 101,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 10,
+              "recall": 0.0
+            },
+            "new_quiet": {
+              "count": 39,
+              "recall": 1.0
+            },
+            "turned_bad": {
+              "count": 18,
+              "recall": 0.9444444444444444
+            }
+          }
+        },
+        "shifted": {
+          "precision_at_0_5": 0.6902654867256637,
+          "recall_at_0_5": 0.9285714285714286,
+          "f1_at_0_5": 0.7918781725888325,
+          "pr_auc": 0.8721659720659884,
+          "roc_auc": 0.9663257381805769,
+          "confusion_matrix_at_0_5": [
+            [
+              5405,
+              175
+            ],
+            [
+              30,
+              390
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.48058252427184467,
+              "recall": 0.9428571428571428,
+              "false_positive_rate": 0.07670250896057347
+            },
+            "0.60": {
+              "precision": 0.7809330628803245,
+              "recall": 0.9166666666666666,
+              "false_positive_rate": 0.01935483870967742
+            },
+            "0.85": {
+              "precision": 0.9097938144329897,
+              "recall": 0.8404761904761905,
+              "false_positive_rate": 0.0062724014336917565
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "classic": {
+              "count": 252,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 30,
+              "recall": 0.03333333333333333
+            },
+            "new_quiet": {
+              "count": 91,
+              "recall": 1.0
+            },
+            "turned_bad": {
+              "count": 47,
+              "recall": 0.9787234042553191
+            }
+          }
+        }
+      },
+      "calibrated_rf": {
+        "test": {
+          "precision_at_0_5": 0.9221556886227545,
+          "recall_at_0_5": 0.9166666666666666,
+          "f1_at_0_5": 0.9194029850746268,
+          "pr_auc": 0.8929832898541834,
+          "roc_auc": 0.9716008491210104,
+          "confusion_matrix_at_0_5": [
+            [
+              2220,
+              12
+            ],
+            [
+              14,
+              154
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.9064327485380117,
+              "recall": 0.9226190476190477,
+              "false_positive_rate": 0.007168458781362007
+            },
+            "0.60": {
+              "precision": 0.9333333333333333,
+              "recall": 0.9166666666666666,
+              "false_positive_rate": 0.00492831541218638
+            },
+            "0.85": {
+              "precision": 0.9423076923076923,
+              "recall": 0.875,
+              "false_positive_rate": 0.004032258064516129
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "classic": {
+              "count": 101,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 10,
+              "recall": 0.0
+            },
+            "new_quiet": {
+              "count": 39,
+              "recall": 0.9487179487179487
+            },
+            "turned_bad": {
+              "count": 18,
+              "recall": 0.8888888888888888
+            }
+          }
+        },
+        "shifted": {
+          "precision_at_0_5": 0.8752941176470588,
+          "recall_at_0_5": 0.8857142857142857,
+          "f1_at_0_5": 0.8804733727810651,
+          "pr_auc": 0.8843294266697634,
+          "roc_auc": 0.9654045058883768,
+          "confusion_matrix_at_0_5": [
+            [
+              5526,
+              54
+            ],
+            [
+              48,
+              372
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.8388520971302428,
+              "recall": 0.9047619047619048,
+              "false_positive_rate": 0.013082437275985664
+            },
+            "0.60": {
+              "precision": 0.8768115942028986,
+              "recall": 0.8642857142857143,
+              "false_positive_rate": 0.00913978494623656
+            },
+            "0.85": {
+              "precision": 0.9204244031830239,
+              "recall": 0.8261904761904761,
+              "false_positive_rate": 0.005376344086021506
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "classic": {
+              "count": 252,
+              "recall": 1.0
+            },
+            "label_noise": {
+              "count": 30,
+              "recall": 0.0
+            },
+            "new_quiet": {
+              "count": 91,
+              "recall": 0.8681318681318682
+            },
+            "turned_bad": {
+              "count": 47,
+              "recall": 0.8723404255319149
+            }
+          }
+        }
+      },
+      "rf_training_cv_pr_auc": {
+        "fold_scores": [
+          0.8673924842040246,
+          0.8357360400249033,
+          0.8866881403945451,
+          0.8273030761446597,
+          0.9268192624542807
+        ],
+        "mean": 0.8687878006444827,
+        "std": 0.0360649993145679
+      },
+      "operational_impact": {
+        "normal_rows": 2232,
+        "fpr_at_0.30": 0.007168458781362007,
+        "fpr_at_0.60": 0.004480286738351254
+      }
+    },
+    "collusion": {
+      "baseline_lr": {
+        "test": {
+          "precision_at_0_5": 0.8219895287958116,
+          "recall_at_0_5": 0.9345238095238095,
+          "f1_at_0_5": 0.8746518105849582,
+          "pr_auc": 0.8793840389983668,
+          "roc_auc": 0.9679326143539853,
+          "confusion_matrix_at_0_5": [
+            [
+              2198,
+              34
+            ],
+            [
+              11,
+              157
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.6186770428015564,
+              "recall": 0.9464285714285714,
+              "false_positive_rate": 0.04390681003584229
+            },
+            "0.60": {
+              "precision": 0.9064327485380117,
+              "recall": 0.9226190476190477,
+              "false_positive_rate": 0.007168458781362007
+            },
+            "0.85": {
+              "precision": 0.9367088607594937,
+              "recall": 0.8809523809523809,
+              "false_positive_rate": 0.004480286738351254
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "label_noise": {
+              "count": 9,
+              "recall": 0.0
+            },
+            "quiet_ring": {
+              "count": 39,
+              "recall": 1.0
+            },
+            "review_only": {
+              "count": 27,
+              "recall": 0.9259259259259259
+            },
+            "ring": {
+              "count": 93,
+              "recall": 1.0
+            }
+          }
+        },
+        "shifted": {
+          "precision_at_0_5": 0.7193308550185874,
+          "recall_at_0_5": 0.9214285714285714,
+          "f1_at_0_5": 0.8079331941544885,
+          "pr_auc": 0.8671804942163164,
+          "roc_auc": 0.9588282983444273,
+          "confusion_matrix_at_0_5": [
+            [
+              5429,
+              151
+            ],
+            [
+              33,
+              387
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.46785714285714286,
+              "recall": 0.9357142857142857,
+              "false_positive_rate": 0.08010752688172043
+            },
+            "0.60": {
+              "precision": 0.8187633262260128,
+              "recall": 0.9142857142857143,
+              "false_positive_rate": 0.015232974910394265
+            },
+            "0.85": {
+              "precision": 0.9342465753424658,
+              "recall": 0.8119047619047619,
+              "false_positive_rate": 0.004301075268817204
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "label_noise": {
+              "count": 30,
+              "recall": 0.0
+            },
+            "quiet_ring": {
+              "count": 113,
+              "recall": 1.0
+            },
+            "review_only": {
+              "count": 59,
+              "recall": 0.9491525423728814
+            },
+            "ring": {
+              "count": 218,
+              "recall": 1.0
+            }
+          }
+        }
+      },
+      "calibrated_rf": {
+        "test": {
+          "precision_at_0_5": 0.9272727272727272,
+          "recall_at_0_5": 0.9107142857142857,
+          "f1_at_0_5": 0.918918918918919,
+          "pr_auc": 0.9045020662454809,
+          "roc_auc": 0.9663245114353985,
+          "confusion_matrix_at_0_5": [
+            [
+              2220,
+              12
+            ],
+            [
+              15,
+              153
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.9171597633136095,
+              "recall": 0.9226190476190477,
+              "false_positive_rate": 0.0062724014336917565
+            },
+            "0.60": {
+              "precision": 0.9272727272727272,
+              "recall": 0.9107142857142857,
+              "false_positive_rate": 0.005376344086021506
+            },
+            "0.85": {
+              "precision": 0.9320987654320988,
+              "recall": 0.8988095238095238,
+              "false_positive_rate": 0.00492831541218638
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "label_noise": {
+              "count": 9,
+              "recall": 0.0
+            },
+            "quiet_ring": {
+              "count": 39,
+              "recall": 1.0
+            },
+            "review_only": {
+              "count": 27,
+              "recall": 0.7777777777777778
+            },
+            "ring": {
+              "count": 93,
+              "recall": 1.0
+            }
+          }
+        },
+        "shifted": {
+          "precision_at_0_5": 0.9150485436893204,
+          "recall_at_0_5": 0.8976190476190476,
+          "f1_at_0_5": 0.90625,
+          "pr_auc": 0.8568728300715868,
+          "roc_auc": 0.9588325652841783,
+          "confusion_matrix_at_0_5": [
+            [
+              5545,
+              35
+            ],
+            [
+              43,
+              377
+            ]
+          ],
+          "threshold_metrics": {
+            "0.30": {
+              "precision": 0.8990610328638498,
+              "recall": 0.9119047619047619,
+              "false_positive_rate": 0.007706093189964158
+            },
+            "0.60": {
+              "precision": 0.9150485436893204,
+              "recall": 0.8976190476190476,
+              "false_positive_rate": 0.0062724014336917565
+            },
+            "0.85": {
+              "precision": 0.9258312020460358,
+              "recall": 0.861904761904762,
+              "false_positive_rate": 0.005197132616487455
+            }
+          },
+          "recall_per_fraud_variant_at_0_5": {
+            "label_noise": {
+              "count": 30,
+              "recall": 0.0
+            },
+            "quiet_ring": {
+              "count": 113,
+              "recall": 1.0
+            },
+            "review_only": {
+              "count": 59,
+              "recall": 0.7796610169491526
+            },
+            "ring": {
+              "count": 218,
+              "recall": 1.0
+            }
+          }
+        }
+      },
+      "rf_training_cv_pr_auc": {
+        "fold_scores": [
+          0.8340930876769278,
+          0.8841470477204126,
+          0.8382175797947065,
+          0.877478243692807,
+          0.8526765295911265
+        ],
+        "mean": 0.8573224976951961,
+        "std": 0.020258326575415146
+      },
+      "operational_impact": {
+        "normal_rows": 2232,
+        "fpr_at_0.30": 0.0062724014336917565,
+        "fpr_at_0.60": 0.00492831541218638
+      }
+    }
+  },
+  "operational_impact": {
+    "model": "calibrated_rf",
+    "normal_row_definition": "fraud_variant == 'none'; the dataset does not retain pre-noise labels",
+    "by_module": {
+      "ato": {
+        "normal_rows": 2232,
+        "fpr_at_0.30": 0.016577060931899642,
+        "fpr_at_0.60": 0.014336917562724014
+      },
+      "scam_receiver": {
+        "normal_rows": 2232,
+        "fpr_at_0.30": 0.007168458781362007,
+        "fpr_at_0.60": 0.004480286738351254
+      },
+      "collusion": {
+        "normal_rows": 2232,
+        "fpr_at_0.30": 0.0062724014336917565,
+        "fpr_at_0.60": 0.00492831541218638
+      }
+    },
+    "combined_independence_estimate": {
+      "0.30": {
+        "description": "reaches OTP or higher",
+        "false_positive_rate": 0.02975089309892287
+      },
+      "0.60": {
+        "description": "reaches hold or higher",
+        "false_positive_rate": 0.023588865656621327
+      }
+    },
+    "assumption": "The combined estimate assumes the three module scores are independent."
+  },
+  "importances": {
+    "ato": {
+      "device_changed": 0.34203334719968514,
+      "failed_logins_24h": 0.26839379970747224,
+      "amount_z": 0.3722182285362614,
+      "is_new_receiver": 0.017354624556581214
+    },
+    "scam_receiver": {
+      "receiver_complaints": 0.6341493652251171,
+      "receiver_trust": 0.21261822317132864,
+      "receiver_age_days": 0.10712262935480905,
+      "amount_z": 0.04610978224874527
+    },
+    "collusion": {
+      "pair_txn_count": 0.35355037215402174,
+      "both_accounts_new": 0.04252896944212499,
+      "reciprocal_5star_count": 0.5318144602723492,
+      "receiver_other_senders_count": 0.07210619813150398
+    }
+  },
+  "notes": [
+    "Original simulated training rows are always included in retraining.",
+    "Admin labels have sample weight 5; admin holdout rows are not used for fitting.",
+    "Simulated demo labels are optional and are kept in a separate MongoDB collection."
+  ],
+  "sanity_warnings": [],
+  "parent": "1.0.0",
+  "labels_used": {
+    "ato": {
+      "admin": {
+        "fraud": 0,
+        "genuine": 0,
+        "total": 0
+      },
+      "simulated_demo": {
+        "fraud": 22,
+        "genuine": 23,
+        "total": 45
+      }
+    },
+    "scam_receiver": {
+      "admin": {
+        "fraud": 0,
+        "genuine": 0,
+        "total": 0
+      },
+      "simulated_demo": {
+        "fraud": 22,
+        "genuine": 23,
+        "total": 45
+      }
+    },
+    "collusion": {
+      "admin": {
+        "fraud": 0,
+        "genuine": 0,
+        "total": 0
+      },
+      "simulated_demo": {
+        "fraud": 22,
+        "genuine": 23,
+        "total": 45
+      }
+    }
+  }
+}

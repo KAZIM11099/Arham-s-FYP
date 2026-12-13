@@ -1,0 +1,425 @@
+@baseUrl = http://localhost:5000/api
+@email = sender@example.com
+@password = Sender1234
+@deviceId = device-A
+
+### Register a Sender
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Sender",
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "deviceId": "{{deviceId}}"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "deviceId": "{{deviceId}}"
+}
+
+### Login with a wrong password
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "WrongPassword123",
+  "deviceId": "device-B"
+}
+
+###
+@token = {{login.response.body.$.data.token}}
+
+### Get own profile
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{token}}
+
+### Update profile
+PATCH {{baseUrl}}/users/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Sender",
+  "phone": "+15555550123"
+}
+
+### Change password
+PATCH {{baseUrl}}/users/me/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{password}}",
+  "newPassword": "NewSender5678"
+}
+
+### Login as the seeded admin
+# @name adminLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fyp.com",
+  "password": "Admin12345",
+  "deviceId": "device-A"
+}
+
+###
+@adminToken = {{adminLogin.response.body.$.data.token}}
+
+### Admin-only ping
+GET {{baseUrl}}/admin/ping
+Authorization: Bearer {{adminToken}}
+
+### Get wallet balance
+GET {{baseUrl}}/wallet
+Authorization: Bearer {{token}}
+
+### Top up wallet
+POST {{baseUrl}}/wallet/topup
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 500
+}
+
+### Get wallet top-up history
+GET {{baseUrl}}/wallet/topups?page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Search active users
+GET {{baseUrl}}/users/search?q=te
+Authorization: Bearer {{token}}
+
+### Register a Receiver for transaction requests
+# @name receiverRegister
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Receiver",
+  "email": "receiver@example.com",
+  "password": "Receiver1234",
+  "deviceId": "device-B"
+}
+
+###
+@receiverId = {{receiverRegister.response.body.$.data.user._id}}
+
+### Get public Receiver profile
+GET {{baseUrl}}/users/{{receiverId}}/public
+Authorization: Bearer {{token}}
+
+### Send a successful payment
+# @name sendTransaction
+POST {{baseUrl}}/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "receiverId": "{{receiverId}}",
+  "amount": 250,
+  "description": "Test payment"
+}
+
+###
+@transactionId = {{sendTransaction.response.body.$.data.transaction._id}}
+
+### Self-payment error
+POST {{baseUrl}}/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "receiverId": "{{login.response.body.$.data.user._id}}",
+  "amount": 100,
+  "description": "Self-payment test"
+}
+
+### Insufficient balance error
+POST {{baseUrl}}/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "receiverId": "{{receiverId}}",
+  "amount": 50000,
+  "description": "Insufficient balance test"
+}
+
+### Transaction history with filters
+GET {{baseUrl}}/transactions?type=sent&status=completed&page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Get transaction details as Sender
+GET {{baseUrl}}/transactions/{{transactionId}}
+Authorization: Bearer {{token}}
+
+### Register an unrelated account to test transaction access
+# @name strangerRegister
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Unrelated User",
+  "email": "unrelated@example.com",
+  "password": "Unrelated1234",
+  "deviceId": "device-C"
+}
+
+### Login as the unrelated account
+# @name strangerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "unrelated@example.com",
+  "password": "Unrelated1234",
+  "deviceId": "device-C"
+}
+
+###
+@strangerToken = {{strangerLogin.response.body.$.data.token}}
+
+### This should return 403 for an unrelated user
+GET {{baseUrl}}/transactions/{{transactionId}}
+Authorization: Bearer {{strangerToken}}
+
+### Get my live Trust Score
+GET {{baseUrl}}/trust/me
+Authorization: Bearer {{token}}
+
+### Get my Trust Score history
+GET {{baseUrl}}/trust/me/history?limit=30
+Authorization: Bearer {{token}}
+
+### Get Trust Score levels and legend colors
+GET {{baseUrl}}/trust/levels
+Authorization: Bearer {{token}}
+
+### Recalculate one user's Trust Score (admin only)
+POST {{baseUrl}}/admin/trust/recalculate/{{login.response.body.$.data.user._id}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{}
+
+### Recalculate all Trust Scores (admin only)
+POST {{baseUrl}}/admin/trust/recalculate-all
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{}
+
+### Leave a review for the completed Transaction
+# @name createReview
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "transactionId": "{{transactionId}}",
+  "rating": 5,
+  "comment": "A clear and pleasant payment experience."
+}
+
+### Get reviews received by a user
+GET {{baseUrl}}/reviews/user/{{receiverId}}?page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Get reviews I wrote
+GET {{baseUrl}}/reviews/mine?page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Report a problem with the completed Transaction
+# @name createComplaint
+POST {{baseUrl}}/complaints
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "transactionId": "{{transactionId}}",
+  "reason": "promise_not_kept",
+  "description": "The Receiver did not keep the agreement we discussed."
+}
+
+###
+@complaintId = {{createComplaint.response.body.$.data._id}}
+
+### Get my Complaints
+GET {{baseUrl}}/complaints/mine?page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Admin: list pending Complaints
+GET {{baseUrl}}/admin/complaints?status=pending&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+### Admin: uphold a Complaint
+PATCH {{baseUrl}}/admin/complaints/{{complaintId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "resolved",
+  "adminNote": "The report was reviewed and upheld."
+}
+
+### Admin: list flagged Reviews
+GET {{baseUrl}}/admin/reviews?flagged=true&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+###
+@reviewId = {{createReview.response.body.$.data._id}}
+
+### Admin: hide a Review
+PATCH {{baseUrl}}/admin/reviews/{{reviewId}}/hide
+Authorization: Bearer {{adminToken}}
+
+### Verify a payment with an OTP
+# Set this to a Transaction ID whose status is awaiting_verification.
+@otpTransactionId = replace-with-awaiting-verification-transaction-id
+POST {{baseUrl}}/transactions/{{otpTransactionId}}/verify-otp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "code": "123456"
+}
+
+### Cancel a payment awaiting OTP verification
+POST {{baseUrl}}/transactions/{{otpTransactionId}}/cancel
+Authorization: Bearer {{token}}
+
+### List notifications and unread count
+GET {{baseUrl}}/notifications?page=1&limit=10
+Authorization: Bearer {{token}}
+
+###
+@notificationId = replace-with-notification-id
+
+### Mark one notification as read
+PATCH {{baseUrl}}/notifications/{{notificationId}}/read
+Authorization: Bearer {{token}}
+
+### Mark all notifications as read
+PATCH {{baseUrl}}/notifications/read-all
+Authorization: Bearer {{token}}
+
+### Admin: overview statistics
+GET {{baseUrl}}/admin/stats
+Authorization: Bearer {{adminToken}}
+
+### Admin: overview charts
+GET {{baseUrl}}/admin/stats/charts?days=14
+Authorization: Bearer {{adminToken}}
+
+### Admin: list held Transactions
+GET {{baseUrl}}/admin/transactions?status=on_hold&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+### Admin: get Transaction detail
+GET {{baseUrl}}/admin/transactions/{{transactionId}}
+Authorization: Bearer {{adminToken}}
+
+### Admin: approve a held Transaction
+PATCH {{baseUrl}}/admin/transactions/{{transactionId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "action": "approve",
+  "note": "Reviewed the risk signals and approved this payment."
+}
+
+### Admin: reject a held Transaction
+PATCH {{baseUrl}}/admin/transactions/{{transactionId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "action": "reject",
+  "note": "The reported risk could not be resolved."
+}
+
+### Admin: search users
+GET {{baseUrl}}/admin/users?q=Test&status=active&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+### Admin: get user details and trust breakdown
+GET {{baseUrl}}/admin/users/{{receiverId}}
+Authorization: Bearer {{adminToken}}
+
+### Admin: suspend a user
+PATCH {{baseUrl}}/admin/users/{{receiverId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "suspended",
+  "reason": "Repeated activity requires review."
+}
+
+### Admin: reactivate a user
+PATCH {{baseUrl}}/admin/users/{{receiverId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "active"
+}
+
+### Admin: read Fraud Engine configuration
+GET {{baseUrl}}/admin/fraud-config
+Authorization: Bearer {{adminToken}}
+
+### Admin: review model training labels
+GET {{baseUrl}}/admin/ai/labels
+Authorization: Bearer {{adminToken}}
+
+### Admin: start a candidate retrain using only admin decisions
+POST {{baseUrl}}/admin/ai/retrain
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "includeSimulated": false
+}
+
+### Admin: check candidate retrain status
+GET {{baseUrl}}/admin/ai/retrain/status
+Authorization: Bearer {{adminToken}}
+
+### Admin: list model versions
+GET {{baseUrl}}/admin/ai/models
+Authorization: Bearer {{adminToken}}
+
+### Admin: promote an eligible candidate after reviewing its gate
+POST {{baseUrl}}/admin/ai/promote
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "version": "1.1.0"
+}
+
+### Admin: roll back to the previous model version
+POST {{baseUrl}}/admin/ai/rollback
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{}
+
+### Admin: review recent model lifecycle audit events
+GET {{baseUrl}}/admin/ai/events
+Authorization: Bearer {{adminToken}}
