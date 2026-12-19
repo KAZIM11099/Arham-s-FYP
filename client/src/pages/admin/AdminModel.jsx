@@ -107,7 +107,7 @@ function TrainingLabelCard({ label, data, includeSimulated, minimum, perClassMin
         aria-valuemax="100"
         aria-valuenow={progress}
       >
-        <span style={{ width: `${progress}%` }} />
+        <span style={{ '--model-progress': progress / 100 }} />
       </div>
       <div className="admin-model-counts">
         <div>

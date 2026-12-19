@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alert from '../components/Alert'
 import Button from '../components/Button'
 import EmptyState from '../components/EmptyState'
-import Loader from '../components/Loader'
 import Pagination from '../components/Pagination'
+import { SkeletonTable } from '../components/Skeleton'
 import StatusBadge from '../components/StatusBadge'
 import TrustBadge from '../components/TrustBadge'
 import { list } from '../services/transactions'
@@ -19,6 +19,30 @@ const statuses = [
   ['rejected', 'Rejected'],
   ['blocked', 'Blocked'],
 ]
+
+function groupByDate(transactions) {
+  const groups = new Map()
+
+  transactions.forEach((transaction) => {
+    const date = new Date(transaction.createdAt)
+    const label = Number.isNaN(date.getTime())
+      ? 'Date unavailable'
+      : new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(date)
+    if (!groups.has(label)) groups.set(label, [])
+    groups.get(label).push(transaction)
+  })
+
+  return Array.from(groups, ([label, items]) => ({ label, items }))
+}
+
+function getInitials(name) {
+  return (name || 'User')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+}
 
 function History() {
   const [filters, setFilters] = useState({ type: 'all', status: '', from: '', to: '' })
@@ -84,6 +108,8 @@ function History() {
     return transaction.direction === 'sent' ? transaction.receiverId : transaction.senderId
   }
 
+  const dateGroups = groupByDate(transactions)
+
   return (
     <div className="page">
       <header className="page-header">
@@ -96,12 +122,20 @@ function History() {
 
       <form className="card filter-bar" onSubmit={applyFilters}>
         <div className="filter-field">
-          <label htmlFor="type">Direction</label>
-          <select className="select" id="type" name="type" value={filters.type} onChange={updateFilter}>
-            <option value="all">All activity</option>
-            <option value="sent">Sent</option>
-            <option value="received">Received</option>
-          </select>
+          <span className="filter-label">Direction</span>
+          <div className="history-type-filters" role="group" aria-label="Transaction direction">
+            {[['all', 'All activity'], ['sent', 'Sent'], ['received', 'Received']].map(([value, label]) => (
+              <button
+                className="history-type-filter"
+                key={value}
+                type="button"
+                aria-pressed={filters.type === value}
+                onClick={() => setFilters((current) => ({ ...current, type: value }))}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="filter-field">
           <label htmlFor="status">Status</label>
@@ -127,7 +161,9 @@ function History() {
       <section className="card">
         {error && <Alert type="error">{error}</Alert>}
         {loading ? (
-          <Loader label="Loading Transaction history…" />
+          <div role="status" aria-label="Loading Transaction history">
+            <SkeletonTable rows={5} columns={6} />
+          </div>
         ) : error ? null : transactions.length === 0 ? (
           <EmptyState title="No Transactions found">
             Try changing the filters or make your first payment.
@@ -147,37 +183,49 @@ function History() {
                   </tr>
                 </thead>
                 <tbody>
-                  {transactions.map((transaction) => {
-                    const otherPerson = getOtherPerson(transaction)
-                    const otherPersonId = otherPerson?._id || otherPerson?.id
-                    const isSent = transaction.direction === 'sent'
-                    return (
-                      <tr key={transaction._id}>
-                        <td data-label="Date">{formatDate(transaction.createdAt)}</td>
-                        <td data-label="Direction">{isSent ? 'Sent' : 'Received'}</td>
-                        <td data-label="Other person">
-                          <div className="transaction-person">
-                            <strong>
-                              {otherPersonId
-                                ? <Link to={`/users/${otherPersonId}`}>{otherPerson?.name || 'Unknown user'}</Link>
-                                : otherPerson?.name || 'Unknown user'}
-                            </strong>
-                            <TrustBadge score={otherPerson?.trustScore ?? 0} />
-                          </div>
-                        </td>
-                        <td data-label="Amount">
-                          <span className={`transaction-amount ${isSent ? 'amount-negative' : 'amount-positive'}`}>
-                            <span className="amount-sign" aria-hidden="true">{isSent ? '−' : '+'}</span>
-                            {formatMoney(transaction.amount)}
-                          </span>
-                        </td>
-                        <td data-label="Status"><StatusBadge status={transaction.status} /></td>
-                        <td data-label="Details">
-                          <Link className="details-link" to={`/transactions/${transaction._id}`}>View details</Link>
-                        </td>
+                  {dateGroups.map((group) => (
+                    <Fragment key={group.label}>
+                      <tr className="history-date-heading">
+                        <th colSpan="6" scope="rowgroup">{group.label}</th>
                       </tr>
-                    )
-                  })}
+                      {group.items.map((transaction) => {
+                        const otherPerson = getOtherPerson(transaction)
+                        const otherPersonId = otherPerson?._id || otherPerson?.id
+                        const isSent = transaction.direction === 'sent'
+                        return (
+                          <tr key={transaction._id}>
+                            <td data-label="Date">{formatDate(transaction.createdAt)}</td>
+                            <td data-label="Direction">{isSent ? 'Sent' : 'Received'}</td>
+                            <td data-label="Other person">
+                              <div className="transaction-person">
+                                <span className="person-avatar person-avatar-small" aria-hidden="true">
+                                  {getInitials(otherPerson?.name)}
+                                </span>
+                                <div className="transaction-person-copy">
+                                  <strong>
+                                    {otherPersonId
+                                      ? <Link to={`/users/${otherPersonId}`}>{otherPerson?.name || 'Unknown user'}</Link>
+                                      : otherPerson?.name || 'Unknown user'}
+                                  </strong>
+                                  <TrustBadge score={otherPerson?.trustScore ?? 0} />
+                                </div>
+                              </div>
+                            </td>
+                            <td data-label="Amount">
+                              <span className={`transaction-amount ${isSent ? 'amount-negative' : 'amount-positive'}`}>
+                                <span className="amount-sign" aria-hidden="true">{isSent ? '−' : '+'}</span>
+                                {formatMoney(transaction.amount)}
+                              </span>
+                            </td>
+                            <td data-label="Status"><StatusBadge status={transaction.status} /></td>
+                            <td data-label="Details">
+                              <Link className="details-link" to={`/transactions/${transaction._id}`}>View details</Link>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </Fragment>
+                  ))}
                 </tbody>
               </table>
             </div>

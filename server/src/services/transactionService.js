@@ -263,25 +263,37 @@ async function createTransaction(sender, { receiverId, amount, description }, au
 }
 
 async function blockOtpTransaction(transaction, reason) {
-  transaction.status = 'blocked';
-  transaction.decision = 'block';
-  transaction.reasons.push(reason);
-  clearOtp(transaction, false);
-  await transaction.save();
-  await emitFlaggedTransaction(transaction);
+  const blockedTransaction = await Transaction.findOneAndUpdate(
+    {
+      _id: transaction._id,
+      senderId: transaction.senderId,
+      status: 'awaiting_verification',
+    },
+    {
+      $set: { status: 'blocked', decision: 'block' },
+      $push: { reasons: reason },
+      $unset: { otpCode: 1, otpExpiresAt: 1 },
+    },
+    { returnDocument: 'after' },
+  );
+  if (!blockedTransaction) {
+    throw new ApiError(400, 'This payment is no longer awaiting verification');
+  }
+
+  await emitFlaggedTransaction(blockedTransaction);
   await createFraudNotification(
-    transaction,
+    blockedTransaction,
     'fraud_block',
     'Payment blocked for your safety',
     'A payment was blocked for your safety. If this was not you, change your password.',
   );
   await recalculateTrustSafely(
-    [transaction.senderId, transaction.receiverId],
+    [blockedTransaction.senderId, blockedTransaction.receiverId],
     'fraud_flagged',
   );
-  const sender = await User.findById(transaction.senderId).select('walletBalance');
+  const sender = await User.findById(blockedTransaction.senderId).select('walletBalance');
   return {
-    transaction,
+    transaction: blockedTransaction,
     senderBalance: sender?.walletBalance,
   };
 }
@@ -303,17 +315,49 @@ async function verifyOtp(transactionId, senderId, code) {
   }
 
   if (code !== transaction.otpCode) {
-    transaction.otpAttempts += 1;
-    if (transaction.otpAttempts >= fraudConfig.otp.maxAttempts) {
-      return blockOtpTransaction(transaction, 'Too many incorrect verification attempts');
+    const updatedTransaction = await Transaction.findOneAndUpdate(
+      {
+        _id: transaction._id,
+        senderId: transaction.senderId,
+        status: 'awaiting_verification',
+        otpCode: transaction.otpCode,
+        otpExpiresAt: { $gt: new Date() },
+        otpAttempts: { $lt: fraudConfig.otp.maxAttempts },
+      },
+      { $inc: { otpAttempts: 1 } },
+      { returnDocument: 'after' },
+    );
+    if (!updatedTransaction) {
+      throw new ApiError(400, 'This payment is no longer awaiting verification');
     }
 
-    const attemptsLeft = fraudConfig.otp.maxAttempts - transaction.otpAttempts;
-    await transaction.save();
+    if (updatedTransaction.otpAttempts >= fraudConfig.otp.maxAttempts) {
+      return blockOtpTransaction(
+        updatedTransaction,
+        'Too many incorrect verification attempts',
+      );
+    }
+
+    const attemptsLeft = fraudConfig.otp.maxAttempts - updatedTransaction.otpAttempts;
     throw new ApiError(400, 'Incorrect verification code', { attemptsLeft });
   }
 
-  return performTransfer(transaction);
+  const claimedTransaction = await Transaction.findOneAndUpdate(
+    {
+      _id: transaction._id,
+      senderId: transaction.senderId,
+      status: 'awaiting_verification',
+      otpCode: code,
+      otpExpiresAt: { $gt: new Date() },
+    },
+    { $set: { status: 'pending' } },
+    { returnDocument: 'after' },
+  );
+  if (!claimedTransaction) {
+    throw new ApiError(400, 'This payment is no longer awaiting verification');
+  }
+
+  return performTransfer(claimedTransaction);
 }
 
 async function cancelTransaction(transactionId, senderId) {
@@ -328,17 +372,30 @@ async function cancelTransaction(transactionId, senderId) {
     throw new ApiError(400, 'Only a payment awaiting verification can be cancelled');
   }
 
-  transaction.status = 'rejected';
-  transaction.reasons.push('Cancelled by sender');
-  clearOtp(transaction);
-  await transaction.save();
+  const cancelledTransaction = await Transaction.findOneAndUpdate(
+    {
+      _id: transaction._id,
+      senderId,
+      status: 'awaiting_verification',
+    },
+    {
+      $set: { status: 'rejected', otpAttempts: 0 },
+      $push: { reasons: 'Cancelled by sender' },
+      $unset: { otpCode: 1, otpExpiresAt: 1 },
+    },
+    { returnDocument: 'after' },
+  );
+  if (!cancelledTransaction) {
+    throw new ApiError(400, 'Only a payment awaiting verification can be cancelled');
+  }
+
   await recalculateTrustSafely(
-    [transaction.senderId, transaction.receiverId],
+    [cancelledTransaction.senderId, cancelledTransaction.receiverId],
     'transaction_failed',
   );
   const currentSender = await User.findById(senderId).select('walletBalance');
   return {
-    transaction,
+    transaction: cancelledTransaction,
     senderBalance: currentSender?.walletBalance,
   };
 }

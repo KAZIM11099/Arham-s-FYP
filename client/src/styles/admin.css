@@ -38,17 +38,6 @@
   letter-spacing: 0.16em;
 }
 
-.admin-brand-mark {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 12px;
-  color: #16343c;
-  background: #a4d3c3;
-  font-size: 1rem;
-}
-
 .admin-nav-heading {
   margin: 0 0.7rem 0.65rem;
   color: #8398a3;
@@ -435,7 +424,7 @@
 
 .admin-table a,
 .admin-back-link a {
-  color: #176b5b;
+  color: var(--primary);
   font-weight: 700;
   text-decoration: none;
 }
@@ -526,7 +515,7 @@
 .admin-checkbox-filter input {
   width: 16px;
   height: 16px;
-  accent-color: #176b5b;
+  accent-color: var(--primary);
 }
 
 .admin-row-actions {
@@ -634,7 +623,7 @@
 }
 
 .admin-person-card > a {
-  color: #176b5b;
+  color: var(--primary);
   font-size: 0.95rem;
   text-decoration: none;
 }
@@ -845,7 +834,7 @@
 }
 
 .admin-policy-row b {
-  color: #176b5b;
+  color: var(--primary);
 }
 
 .admin-policy-values {
@@ -1013,7 +1002,7 @@
 .admin-model-link {
   display: inline-flex;
   margin-top: 0.85rem;
-  color: #176b5b;
+  color: var(--primary);
   font-size: 0.76rem;
   font-weight: 700;
   text-decoration: none;

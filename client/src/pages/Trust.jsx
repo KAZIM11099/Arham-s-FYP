@@ -11,8 +11,9 @@ import {
 } from 'recharts'
 import Alert from '../components/Alert'
 import EmptyState from '../components/EmptyState'
-import Loader from '../components/Loader'
+import { SkeletonCard } from '../components/Skeleton'
 import TrustBadge from '../components/TrustBadge'
+import TrustGauge from '../components/TrustGauge'
 import { history, levels, me } from '../services/trust'
 import { formatDate } from '../utils/format'
 
@@ -36,6 +37,15 @@ function Trust() {
   const [levelItems, setLevelItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const chartColors = {
+    grid: 'var(--border)',
+    text: 'var(--text-muted)',
+    primary: 'var(--primary)',
+    surface: 'var(--surface)',
+    surfaceText: 'var(--text)',
+    primarySoft: 'var(--primary-soft)',
+    shadow: 'var(--shadow-raised)',
+  }
 
   useEffect(() => {
     let active = true
@@ -59,11 +69,16 @@ function Trust() {
   }, [])
 
   if (loading) {
-    return <Loader label="Loading your Trust Score…" />
+    return (
+      <div className="page trust-loading" role="status" aria-label="Loading your Trust Score">
+        <SkeletonCard rows={3} />
+        <SkeletonCard rows={4} />
+      </div>
+    )
   }
 
   return (
-    <div className="page">
+    <div className="page trust-page">
       <header className="page-header">
         <div>
           <p className="page-kicker">Your account standing</p>
@@ -76,13 +91,14 @@ function Trust() {
       {!error && trust && (
         <>
           <section className="card trust-overview">
-            <div>
+            <div className="trust-overview-copy">
               <p className="eyebrow">Your current level</p>
-              <TrustBadge score={trust.score} level={trust.level} size="large" />
+              <TrustBadge score={trust.score} level={trust.level} size="small" />
               <p className="trust-explanation">
                 {levelDescriptions[trust.level] || 'Your Trust Score reflects your activity on the platform.'}
               </p>
             </div>
+            <TrustGauge score={trust.score} level={trust.level} />
             <div className="trust-reliability">
               <strong>Score reliability: {Math.round(trust.confidence * 100)}%</strong>
               <p>The score becomes more reliable as you use the platform and build activity history.</p>
@@ -98,7 +114,7 @@ function Trust() {
               </div>
             </div>
             <div className="trust-factor-list">
-              {trust.factors.map((factor) => (
+              {trust.factors.map((factor, index) => (
                 <article className="trust-factor" key={factor.key}>
                   <div className="trust-factor-heading">
                     <strong>{factor.label}</strong>
@@ -112,7 +128,12 @@ function Trust() {
                     aria-valuemax={100}
                     aria-valuenow={Math.round(factor.value * 100)}
                   >
-                    <span style={{ width: `${factor.value * 100}%` }} />
+                    <span
+                      style={{
+                        '--factor-progress': Math.min(1, Math.max(0, factor.value)),
+                        '--factor-index': index,
+                      }}
+                    />
                   </div>
                   <p>{factor.detail}</p>
                 </article>
@@ -135,29 +156,39 @@ function Trust() {
               <div className="trust-chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={historyItems} margin={{ top: 12, right: 12, bottom: 8, left: 0 }}>
-                    <CartesianGrid stroke="#e8efeb" strokeDasharray="4 4" />
+                    <CartesianGrid stroke={chartColors.grid} strokeDasharray="4 4" />
                     <XAxis
                       dataKey="createdAt"
                       tickFormatter={(value) => new Date(value).toLocaleDateString()}
-                      tick={{ fill: '#71817c', fontSize: 12 }}
+                      tick={{ fill: chartColors.text, fontSize: 12 }}
                       minTickGap={24}
                     />
                     <YAxis
                       domain={[0, 100]}
                       ticks={[0, 20, 40, 60, 80, 100]}
-                      tick={{ fill: '#71817c', fontSize: 12 }}
+                      tick={{ fill: chartColors.text, fontSize: 12 }}
                       width={36}
                     />
                     <Tooltip
                       labelFormatter={(value) => formatDate(value)}
                       formatter={(value) => [`${value} / 100`, 'Trust Score']}
+                      cursor={{ fill: chartColors.primarySoft }}
+                      contentStyle={{
+                        borderColor: chartColors.grid,
+                        borderRadius: 'var(--radius-control)',
+                        color: chartColors.surfaceText,
+                        backgroundColor: chartColors.surface,
+                        boxShadow: chartColors.shadow,
+                      }}
+                      labelStyle={{ color: chartColors.text }}
+                      itemStyle={{ color: chartColors.primary }}
                     />
                     <Line
                       type="monotone"
                       dataKey="score"
-                      stroke="#176b5b"
+                      stroke={chartColors.primary}
                       strokeWidth={3}
-                      dot={{ fill: '#176b5b', r: 4 }}
+                      dot={{ fill: chartColors.primary, r: 4, stroke: chartColors.surface }}
                       activeDot={{ r: 6 }}
                     />
                   </LineChart>

@@ -1,0 +1,267 @@
+.intro-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--primary) 12%, var(--bg)), transparent 32rem),
+    var(--bg);
+  opacity: 1;
+  transition:
+    opacity var(--dur-intro-exit) var(--ease-out-soft),
+    transform var(--dur-intro-exit) var(--ease-out-soft);
+}
+
+.intro-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.015);
+}
+
+.intro-loader-content {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 48rem);
+  text-align: center;
+}
+
+.intro-loader-svg {
+  display: block;
+  width: min(100%, 45rem);
+  height: auto;
+  overflow: visible;
+}
+
+.orbit-system {
+  transform-box: view-box;
+  transform-origin: 50% 49.63%;
+  transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 550ms ease;
+}
+
+.orbit-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 34%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  transform-box: view-box;
+  transform-origin: 50% 49.63%;
+  animation: intro-spin-slow 6s linear infinite;
+}
+
+.orbit-ring--inner {
+  stroke: color-mix(in srgb, var(--primary) 55%, transparent);
+  stroke-dasharray: none;
+  animation: intro-spin-reverse 4.5s linear infinite;
+}
+
+.orbit-core {
+  fill: var(--primary);
+  opacity: 0.9;
+}
+
+.token-orbit {
+  transform-box: view-box;
+  transform-origin: 50% 49.63%;
+  animation: intro-spin-slow 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.token-orbit--reverse {
+  animation: intro-spin-reverse 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.orbit-token--bright {
+  fill: var(--logo-sky);
+}
+
+.orbit-token--blue {
+  fill: var(--logo-cobalt);
+}
+
+.orbit-token--light {
+  fill: var(--logo-navy);
+}
+
+.intro-loader-svg.is-collapse .orbit-system {
+  opacity: 0;
+  transform: translate(-175px, 0) scale(0.18);
+}
+
+.snap-flash {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  transform-box: view-box;
+  transform-origin: 25.69% 49.63%;
+  transform: scale(0.2);
+  opacity: 0;
+}
+
+.intro-loader-svg.is-collapse .snap-flash {
+  animation: intro-flash-out 850ms cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+
+.intro-loader-facets .trustpay-facet {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2) rotate(-25deg);
+  transition:
+    transform 750ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 400ms ease;
+}
+
+.intro-loader-svg.is-collapse .intro-loader-facets .trustpay-facet {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+.intro-loader-svg.is-collapse .trustpay-facet--1 { transition-delay: 220ms; }
+.intro-loader-svg.is-collapse .trustpay-facet--2 { transition-delay: 280ms; }
+.intro-loader-svg.is-collapse .trustpay-facet--3 { transition-delay: 340ms; }
+.intro-loader-svg.is-collapse .trustpay-facet--4 { transition-delay: 380ms; }
+.intro-loader-svg.is-collapse .trustpay-facet--5 { transition-delay: 440ms; }
+.intro-loader-svg.is-collapse .trustpay-facet--6 { transition-delay: 500ms; }
+
+.wordmark-group {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transition:
+    clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms ease;
+}
+
+.intro-loader-svg.is-locked .wordmark-group {
+  clip-path: inset(0);
+  opacity: 1;
+}
+
+.intro-loader-wordmark {
+  fill: var(--logo-navy);
+  font-family: var(--font-ui);
+  font-size: 74px;
+  font-weight: 700;
+  letter-spacing: -2.4px;
+}
+
+.intro-loader-wordmark-pay {
+  fill: var(--primary);
+}
+
+.intro-loader-tagline {
+  margin: clamp(-1.25rem, -2vw, -0.75rem) 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  opacity: 0;
+  animation: intro-wordmark-in var(--dur-intro-tagline) var(--ease-out-soft) var(--delay-intro-tagline) forwards;
+}
+
+.intro-loader-journey {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-3), 4vw, var(--space-8));
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: intro-wordmark-in var(--dur-intro-tagline) var(--ease-out-soft) var(--delay-intro-tagline) forwards;
+}
+
+.intro-loader-journey span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: color var(--dur-base) var(--ease-out-soft), opacity var(--dur-base) var(--ease-out-soft);
+  opacity: 0.58;
+}
+
+.intro-loader-journey span.is-active {
+  color: var(--primary);
+  opacity: 1;
+}
+
+.intro-loader-journey i {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background-color var(--dur-base) var(--ease-out-soft), transform var(--dur-base) var(--ease-out-soft);
+}
+
+.intro-loader-journey span.is-active i {
+  background: var(--primary);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary) 16%, transparent);
+  transform: scale(1.12);
+}
+
+.intro-loader-progress {
+  width: min(14rem, 64vw);
+  height: 3px;
+  margin-top: var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.intro-loader-progress::after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--logo-sky));
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: intro-progress var(--dur-intro-progress) var(--ease-out-soft) var(--delay-intro-progress) forwards;
+}
+
+@media (max-width: 480px) {
+  .intro-loader {
+    padding: var(--space-3);
+  }
+
+  .intro-loader-tagline {
+    margin-top: -0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .intro-loader-journey {
+    margin-top: var(--space-3);
+    gap: var(--space-3);
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader-svg .orbit-ring,
+  .intro-loader-svg .token-orbit,
+  .intro-loader-svg .snap-flash,
+  .intro-loader-svg .trustpay-facet,
+  .intro-loader-svg .wordmark-group,
+  .intro-loader-tagline,
+  .intro-loader-journey,
+  .intro-loader-progress::after {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+
+  .intro-loader-svg .orbit-system {
+    opacity: 0;
+    transform: translate(-175px, 0) scale(0.18);
+  }
+
+  .intro-loader-svg .wordmark-group {
+    clip-path: inset(0);
+  }
+}

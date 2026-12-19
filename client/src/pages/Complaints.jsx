@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import Alert from '../components/Alert'
 import ComplaintStatusBadge from '../components/ComplaintStatusBadge'
 import EmptyState from '../components/EmptyState'
-import Loader from '../components/Loader'
 import Pagination from '../components/Pagination'
+import { SkeletonCard } from '../components/Skeleton'
 import { mine } from '../services/complaints'
 import { formatDate } from '../utils/format'
 
@@ -12,6 +12,15 @@ const reasonLabels = {
   fraud_scam: 'Fraud or scam',
   wrong_amount: 'Wrong amount',
   other: 'Other',
+}
+
+function getInitials(name) {
+  return (name || 'User')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
 }
 
 function Complaints() {
@@ -53,7 +62,10 @@ function Complaints() {
       <section className="card complaint-list-card">
         {request.error && <Alert type="error">{request.error}</Alert>}
         {loading ? (
-          <Loader label="Loading your Complaints…" />
+          <div className="complaint-loading" role="status" aria-label="Loading your Complaints">
+            <SkeletonCard rows={3} />
+            <SkeletonCard rows={3} />
+          </div>
         ) : request.error ? null : request.items.length === 0 ? (
           <EmptyState title="No Complaints yet">
             Reports you submit about completed payments will appear here.
@@ -65,8 +77,13 @@ function Complaints() {
                 <article className="complaint-card" key={complaint._id}>
                   <div className="complaint-card-heading">
                     <div>
-                      <span className="complaint-label">Reported person</span>
-                      <strong>{complaint.againstUserName}</strong>
+                      <span className="person-avatar person-avatar-small" aria-hidden="true">
+                        {getInitials(complaint.againstUserName)}
+                      </span>
+                      <span className="complaint-reported-person">
+                        <span className="complaint-label">Reported person</span>
+                        <strong>{complaint.againstUserName}</strong>
+                      </span>
                     </div>
                     <ComplaintStatusBadge status={complaint.status} />
                   </div>

@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Alert from '../components/Alert'
 import Button from '../components/Button'
+import Icon from '../components/Icon'
 import Input from '../components/Input'
+import ThemeToggle from '../components/ThemeToggle'
+import { TrustPayLogo } from '../components/TrustPayLogo'
 import { useAuth } from '../context/useAuth'
 
 function isValidEmail(email) {
@@ -58,57 +61,80 @@ function Register() {
 
   return (
     <main className="auth-shell">
-      <section className="auth-card">
-        <Link className="auth-brand" to="/register">
-          <span className="brand-mark">T</span>
-          TrustPay
-        </Link>
-        <p className="page-kicker">Get started</p>
-        <h1>Create your account</h1>
-        <p className="auth-subtitle">Set up your wallet and start sending with confidence.</p>
-        {serverError && <Alert type="error">{serverError}</Alert>}
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          <Input
-            id="name"
-            name="name"
-            label="Full name"
-            autoComplete="name"
-            maxLength={50}
-            value={values.name}
-            onChange={updateField}
-            error={errors.name}
-            required
-          />
-          <Input
-            id="email"
-            name="email"
-            label="Email address"
-            type="email"
-            autoComplete="email"
-            value={values.email}
-            onChange={updateField}
-            error={errors.email}
-            required
-          />
-          <Input
-            id="password"
-            name="password"
-            label="Password"
-            type="password"
-            autoComplete="new-password"
-            value={values.password}
-            onChange={updateField}
-            error={errors.password}
-            required
-          />
-          <Button type="submit" disabled={submitting}>
-            {submitting ? 'Creating account…' : 'Create account'}
-          </Button>
-        </form>
-        <p className="auth-footer">
-          Already have an account? <Link to="/login">Sign in</Link>
-        </p>
-      </section>
+      <div className="auth-layout">
+        <section className="auth-brand-panel" aria-label="TrustPay">
+          <Link className="auth-brand" to="/register">
+            <TrustPayLogo />
+          </Link>
+          <div className="auth-brand-copy">
+            <p className="page-kicker">A thoughtful way to pay</p>
+            <h2>Good money habits start with clarity.</h2>
+            <p>See who you are paying, review each Transaction, and build trust over time.</p>
+            <div className="auth-brand-visual" aria-hidden="true">
+              <span className="auth-orbit auth-orbit-one" />
+              <span className="auth-orbit auth-orbit-two" />
+              <span className="auth-visual-mark">
+                <Icon name="shield" size={40} />
+                <Icon name="check" size={18} />
+              </span>
+            </div>
+          </div>
+          <div className="auth-brand-footer">
+            <Icon name="shield" size={18} />
+            <span>Every Transaction is protected.</span>
+          </div>
+        </section>
+        <div className="auth-form-column">
+          <div className="auth-theme-toggle"><ThemeToggle /></div>
+          <section className="auth-card">
+            <p className="page-kicker">Get started</p>
+            <h1>Create your account</h1>
+            <p className="auth-subtitle">Set up your wallet and start sending with confidence.</p>
+            {serverError && <Alert type="error">{serverError}</Alert>}
+            <form className="auth-form" onSubmit={handleSubmit} noValidate>
+              <Input
+                id="name"
+                name="name"
+                label="Full name"
+                autoComplete="name"
+                maxLength={50}
+                value={values.name}
+                onChange={updateField}
+                error={errors.name}
+                required
+              />
+              <Input
+                id="email"
+                name="email"
+                label="Email address"
+                type="email"
+                autoComplete="email"
+                value={values.email}
+                onChange={updateField}
+                error={errors.email}
+                required
+              />
+              <Input
+                id="password"
+                name="password"
+                label="Password"
+                type="password"
+                autoComplete="new-password"
+                value={values.password}
+                onChange={updateField}
+                error={errors.password}
+                required
+              />
+              <Button type="submit" disabled={submitting}>
+                {submitting ? 'Creating account…' : 'Create account'}
+              </Button>
+            </form>
+            <p className="auth-footer">
+              Already have an account? <Link to="/login">Sign in</Link>
+            </p>
+          </section>
+        </div>
+      </div>
     </main>
   )
 }

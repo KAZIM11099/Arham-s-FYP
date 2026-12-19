@@ -1,4 +1,5 @@
 import Button from './Button'
+import Icon from './Icon'
 
 function Pagination({ page, totalPages, onPageChange, disabled = false }) {
   if (totalPages <= 1) return null
@@ -10,6 +11,7 @@ function Pagination({ page, totalPages, onPageChange, disabled = false }) {
         disabled={disabled || page <= 1}
         onClick={() => onPageChange(page - 1)}
       >
+        <Icon name="arrow-left" size={17} />
         Previous
       </Button>
       <span>Page {page} of {totalPages}</span>
@@ -19,6 +21,7 @@ function Pagination({ page, totalPages, onPageChange, disabled = false }) {
         onClick={() => onPageChange(page + 1)}
       >
         Next
+        <Icon name="arrow-right" size={17} />
       </Button>
     </nav>
   )

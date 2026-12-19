@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Alert from '../components/Alert'
 import Button from '../components/Button'
@@ -6,14 +6,27 @@ import EmptyState from '../components/EmptyState'
 import Input from '../components/Input'
 import Modal from '../components/Modal'
 import OtpVerificationModal from '../components/OtpVerificationModal'
+import TransactionRejectedAnimation from '../components/TransactionRejectedAnimation'
+import TransactionSuccessAnimation from '../components/TransactionSuccessAnimation'
+import TransactionStatusAnimation from '../components/TransactionStatusAnimation'
 import TrustBadge from '../components/TrustBadge'
 import { useAuth } from '../context/useAuth'
-import { create } from '../services/transactions'
+import { useSocket } from '../hooks/useSocket'
+import { create, getById } from '../services/transactions'
 import { search as searchUsers } from '../services/users'
-import { formatMoney } from '../utils/format'
+import { formatDate, formatMoney } from '../utils/format'
+
+function getInitials(name) {
+  return (name || 'User')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+}
 
 function SendPayment() {
-  const { refreshUser } = useAuth()
+  const { user, refreshUser } = useAuth()
   const [searchText, setSearchText] = useState('')
   const [receivers, setReceivers] = useState([])
   const [receiver, setReceiver] = useState(null)
@@ -26,8 +39,12 @@ function SendPayment() {
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState(null)
+  const [resultOpen, setResultOpen] = useState(false)
+  const [adminRejected, setAdminRejected] = useState(false)
   const [otpOpen, setOtpOpen] = useState(false)
   const [demoOtp, setDemoOtp] = useState(null)
+  const [balanceAfter, setBalanceAfter] = useState(null)
+  const handledAdminDecision = useRef(null)
 
   useEffect(() => {
     const query = searchText.trim()
@@ -55,6 +72,48 @@ function SendPayment() {
     }
   }, [searchText])
 
+  useSocket('notification:new', async (notification) => {
+    const transactionId = result?._id
+    if (
+      !resultOpen
+      || result?.status !== 'on_hold'
+      || !transactionId
+      || String(notification.transactionId) !== String(transactionId)
+      || !['Payment approved', 'Payment rejected'].includes(notification.title)
+      || handledAdminDecision.current === String(transactionId)
+    ) return
+
+    handledAdminDecision.current = String(transactionId)
+    try {
+      const updatedTransaction = await getById(transactionId)
+      if (['approved', 'completed'].includes(updatedTransaction.status)) {
+        await showCompletedPayment({ ...updatedTransaction, status: 'completed' })
+      } else if (updatedTransaction.status === 'rejected') {
+        setResult(updatedTransaction)
+        setAdminRejected(true)
+        setDemoOtp(null)
+        setAlert({
+          type: 'error',
+          title: 'Payment rejected by admin',
+          message: updatedTransaction.adminDecision?.note
+            ? `No money has been moved. Admin note: ${updatedTransaction.adminDecision.note}`
+            : 'No money has been moved.',
+        })
+        setResultOpen(true)
+        await refreshUserAfterRiskDecision()
+      } else {
+        handledAdminDecision.current = null
+      }
+    } catch (requestError) {
+      handledAdminDecision.current = null
+      setAlert((current) => current && ({
+        ...current,
+        type: 'warning',
+        message: `${current.message} The final payment status could not be loaded: ${requestError.message}`,
+      }))
+    }
+  })
+
   function chooseReceiver(match) {
     setReceiver(match)
     setSearchText('')
@@ -63,6 +122,9 @@ function SendPayment() {
     setErrors((current) => ({ ...current, receiver: '' }))
     setAlert(null)
     setResult(null)
+    setResultOpen(false)
+    setAdminRejected(false)
+    setBalanceAfter(null)
   }
 
   function validatePayment() {
@@ -91,6 +153,11 @@ function SendPayment() {
     if (!receiver) return
     setSending(true)
     setAlert(null)
+    setResult(null)
+    setResultOpen(false)
+    setAdminRejected(false)
+    handledAdminDecision.current = null
+    setBalanceAfter(null)
     try {
       const response = await create({
         receiverId: receiver.id,
@@ -112,6 +179,7 @@ function SendPayment() {
           title: 'Your payment is under review by an admin',
           message: 'No money has been moved.',
         })
+        setResultOpen(true)
         await refreshUserAfterRiskDecision()
       } else if (response.transaction.status === 'blocked') {
         setAlert({
@@ -119,6 +187,7 @@ function SendPayment() {
           title: 'Payment blocked for your safety',
           message: 'No money has been moved.',
         })
+        setResultOpen(true)
         await refreshUserAfterRiskDecision()
       } else {
         setAlert({
@@ -126,8 +195,10 @@ function SendPayment() {
           title: 'Payment status',
           message: `Transaction status: ${response.transaction.status.replaceAll('_', ' ')}.`,
         })
+        setResultOpen(true)
       }
     } catch (error) {
+      setConfirmOpen(false)
       const failedTransaction = error.response?.data?.data?.transaction
       if (failedTransaction) {
         setResult(failedTransaction)
@@ -139,6 +210,7 @@ function SendPayment() {
       } else {
         setAlert({ type: 'error', message: error.message })
       }
+      setResultOpen(true)
     } finally {
       setSending(false)
     }
@@ -146,10 +218,13 @@ function SendPayment() {
 
   async function showCompletedPayment(transaction) {
     setResult(transaction)
+    setAdminRejected(false)
     setDemoOtp(null)
     setAlert({ type: 'success', message: 'Your payment was sent successfully.' })
+    setResultOpen(true)
     try {
-      await refreshUser()
+      const currentUser = await refreshUser()
+      setBalanceAfter(currentUser.walletBalance)
     } catch (error) {
       setAlert({
         type: 'warning',
@@ -183,6 +258,7 @@ function SendPayment() {
         title: 'Payment blocked for your safety',
         message: 'No money has been moved.',
       })
+      setResultOpen(true)
       await refreshUserAfterRiskDecision()
     } else if (transaction.status === 'rejected') {
       setDemoOtp(null)
@@ -191,6 +267,16 @@ function SendPayment() {
         title: 'Payment was not completed',
         message: transaction.reasons?.[0] || 'No money has been moved.',
       })
+      setResultOpen(true)
+      await refreshUserAfterRiskDecision()
+    } else {
+      setDemoOtp(null)
+      setAlert({
+        type: 'info',
+        title: 'Payment status',
+        message: `Transaction status: ${transaction.status.replaceAll('_', ' ')}.`,
+      })
+      setResultOpen(true)
       await refreshUserAfterRiskDecision()
     }
   }
@@ -204,6 +290,7 @@ function SendPayment() {
       title: 'Payment cancelled',
       message: 'This payment was cancelled. No money has been moved.',
     })
+    setResultOpen(true)
     await refreshUserAfterRiskDecision()
   }
 
@@ -215,7 +302,11 @@ function SendPayment() {
     setErrors({})
     setAlert(null)
     setResult(null)
+    setResultOpen(false)
+    setAdminRejected(false)
+    handledAdminDecision.current = null
     setDemoOtp(null)
+    setBalanceAfter(null)
   }
 
   const lowTrust = receiver && ['Caution', 'Risky'].includes(receiver.trustLevel)
@@ -230,28 +321,6 @@ function SendPayment() {
           <p>Find your Receiver and review the details before you send.</p>
         </div>
       </header>
-
-      {alert && (
-        <Alert type={alert.type} title={alert.title}>
-          {alert.message}
-          {result && result.status !== 'completed' && result.reasons?.length > 0 && (
-            <ul className="reason-list">
-              {result.reasons.map((reason, index) => <li key={`${reason}-${index}`}>{reason}</li>)}
-            </ul>
-          )}
-          {result && result.status !== 'completed' && (
-            <div className="send-result-actions">
-              <Link className="button button-secondary" to={`/transactions/${result._id}`}>View transaction</Link>
-            </div>
-          )}
-          {result?.status === 'completed' && (
-            <div className="send-result-actions">
-              <Link className="button button-secondary" to={`/transactions/${result._id}`}>View transaction</Link>
-              <Button variant="ghost" onClick={resetForm}>Send another</Button>
-            </div>
-          )}
-        </Alert>
-      )}
 
       <section className="card send-card">
         <form className="send-form" onSubmit={openConfirmation} noValidate>
@@ -294,6 +363,7 @@ function SendPayment() {
                       aria-selected={false}
                       onClick={() => chooseReceiver(match)}
                     >
+                      <span className="person-avatar" aria-hidden="true">{getInitials(match.name)}</span>
                       <span className="receiver-option-name">
                         <strong>{match.name}</strong>
                         <span>{match.maskedEmail}</span>
@@ -308,6 +378,7 @@ function SendPayment() {
             <div className="field">
               <span className="field-label">Receiver</span>
               <div className="selected-receiver">
+                <span className="person-avatar" aria-hidden="true">{getInitials(receiver.name)}</span>
                 <div>
                   <strong><Link to={`/users/${receiver.id}`}>{receiver.name}</Link></strong>
                   <p>{receiver.maskedEmail}</p>
@@ -356,6 +427,24 @@ function SendPayment() {
             {errors.description && <span className="field-error">{errors.description}</span>}
             <span className="search-hint">{description.length}/200 characters</span>
           </div>
+          <section className="send-summary" aria-label="Payment summary">
+            <p className="send-summary-heading">Review summary</p>
+            <strong className="send-summary-amount">{formatMoney(Number(amount) || 0)}</strong>
+            <dl>
+              <div>
+                <dt>Receiver</dt>
+                <dd>{receiver?.name || 'Choose a Receiver'}</dd>
+              </div>
+              <div>
+                <dt>Description</dt>
+                <dd>{description.trim() || 'Add a description'}</dd>
+              </div>
+              <div>
+                <dt>From your wallet</dt>
+                <dd>{formatMoney(user?.walletBalance)}</dd>
+              </div>
+            </dl>
+          </section>
           <div className="form-actions">
             <Button type="submit" disabled={sending}>Review payment</Button>
           </div>
@@ -385,6 +474,79 @@ function SendPayment() {
         </dl>
       </Modal>
 
+      <Modal
+        isOpen={resultOpen}
+        title={result?.status === 'completed' ? 'Payment completed' : (alert?.title || 'Payment result')}
+        onClose={() => {
+          if (result?.status === 'completed') resetForm()
+          else setResultOpen(false)
+        }}
+        footer={(
+          <>
+            {result?._id && (
+              <Link className="button button-secondary" to={`/transactions/${result._id}`}>
+                View transaction
+              </Link>
+            )}
+            {result?.status === 'completed' ? (
+              <Button onClick={resetForm}>Send another</Button>
+            ) : (
+              <Button variant="secondary" onClick={() => setResultOpen(false)}>Close</Button>
+            )}
+          </>
+        )}
+      >
+        <div className="payment-result-content">
+          {result?.status === 'completed' ? (
+            <>
+              <TransactionSuccessAnimation amount={result.amount} />
+              <div className="payment-result-receipt">
+                {receiver?.name && (
+                  <div className="payment-result-receiver">
+                    <span>Sent to</span>
+                    <strong>{receiver.name}</strong>
+                  </div>
+                )}
+                <dl className="transaction-receipt-details">
+                  {result._id && (
+                    <div>
+                      <dt>Transaction ID</dt>
+                      <dd>{result._id}</dd>
+                    </div>
+                  )}
+                  {result.createdAt && (
+                    <div>
+                      <dt>Time</dt>
+                      <dd>{formatDate(result.createdAt)}</dd>
+                    </div>
+                  )}
+                  {balanceAfter !== null && (
+                    <div>
+                      <dt>Balance after</dt>
+                      <dd>{formatMoney(balanceAfter)}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
+            </>
+          ) : result?.status === 'rejected' && adminRejected ? (
+            <TransactionRejectedAnimation />
+          ) : result ? (
+            <TransactionStatusAnimation status={result.status} />
+          ) : null}
+          {alert && (
+            <Alert className="payment-result-alert" type={alert.type} title={alert.title}>
+              {alert.message}
+              {result?.status !== 'completed' && result?.reasons?.length > 0 && (
+                <ul className="reason-list">
+                  {result.reasons.map((reason, index) => <li key={`${reason}-${index}`}>{reason}</li>)}
+                </ul>
+              )}
+            </Alert>
+          )}
+        </div>
+      </Modal>
+
       {otpOpen && (
         <OtpVerificationModal
           isOpen={otpOpen}
@@ -397,6 +559,7 @@ function SendPayment() {
               title: 'Payment awaits verification',
               message: 'You can verify it later from Transaction Details.',
             })
+            setResultOpen(true)
           }}
           onFinished={finishOtpVerification}
           onCancelled={finishOtpCancellation}

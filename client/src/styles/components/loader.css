@@ -1,0 +1,28 @@
+.loader-wrap {
+  display: flex;
+  min-height: 8rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.loader-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.loader-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin var(--dur-spinner) var(--ease-linear) infinite;
+}
+
+.loader-label {
+  max-width: min(28rem, calc(100vw - 5rem));
+}

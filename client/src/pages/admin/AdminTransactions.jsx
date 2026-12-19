@@ -42,6 +42,8 @@ function AdminTransactions({ flagged = false }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const refreshTimer = useRef(null)
+  const highlightTimer = useRef(null)
+  const [highlightQueue, setHighlightQueue] = useState(false)
 
   const refreshTransactions = useCallback(async () => {
     try {
@@ -60,6 +62,13 @@ function AdminTransactions({ flagged = false }) {
     refreshTimer.current = window.setTimeout(refreshTransactions, 1000)
   }, [refreshTransactions])
 
+  const highlightNewFlag = useCallback(() => {
+    setHighlightQueue(true)
+    window.clearTimeout(highlightTimer.current)
+    highlightTimer.current = window.setTimeout(() => setHighlightQueue(false), 1000)
+    scheduleRefresh()
+  }, [scheduleRefresh])
+
   useEffect(() => {
     const initialTimer = window.setTimeout(refreshTransactions, 0)
     const timer = flagged
@@ -68,11 +77,12 @@ function AdminTransactions({ flagged = false }) {
     return () => {
       window.clearTimeout(initialTimer)
       window.clearTimeout(refreshTimer.current)
+      window.clearTimeout(highlightTimer.current)
       if (timer) window.clearInterval(timer)
     }
   }, [flagged, refreshTransactions])
 
-  useSocket(flagged ? 'admin:flagged' : null, scheduleRefresh)
+  useSocket(flagged ? 'admin:flagged' : null, highlightNewFlag)
   useSocket(flagged ? 'admin:complaint' : null, scheduleRefresh)
   useSocket(flagged ? 'admin:transaction-updated' : null, scheduleRefresh)
 
@@ -162,7 +172,7 @@ function AdminTransactions({ flagged = false }) {
           <Button type="submit" disabled={loading}>Apply filters</Button>
         </form>
       )}
-      <AdminPanel>
+      <AdminPanel className={flagged && highlightQueue ? 'admin-flagged-panel is-highlighted' : flagged ? 'admin-flagged-panel' : ''}>
         <AdminLoadState
           loading={loading}
           error={error}

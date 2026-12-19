@@ -5,6 +5,7 @@ import { list, markAllRead, markRead } from '../services/notifications'
 import { formatDate } from '../utils/format'
 import { useSocket, useSocketStatus } from '../hooks/useSocket'
 import { useToast } from '../context/useToast'
+import Icon from './Icon'
 
 function NotificationBell() {
   const [open, setOpen] = useState(false)
@@ -12,6 +13,7 @@ function NotificationBell() {
   const [unreadCount, setUnreadCount] = useState(0)
   const [error, setError] = useState('')
   const [markingAll, setMarkingAll] = useState(false)
+  const [notificationPulse, setNotificationPulse] = useState(0)
   const navigate = useNavigate()
   const socketConnected = useSocketStatus()
   const { showToast } = useToast()
@@ -50,6 +52,7 @@ function NotificationBell() {
       ...current.filter((existing) => existing._id !== item._id),
     ].slice(0, 10))
     setUnreadCount((current) => current + 1)
+    setNotificationPulse((current) => current + 1)
     showToast({
       title: notification.title,
       message: notification.message,
@@ -94,19 +97,28 @@ function NotificationBell() {
   return (
     <div className="notification-area">
       <button
-        className="notification-toggle"
+        className={[
+          'notification-toggle',
+          notificationPulse > 0 ? 'notification-bell-has-new' : '',
+          notificationPulse % 2 === 0 ? 'notification-bell-pulse-a' : 'notification-bell-pulse-b',
+        ].filter(Boolean).join(' ')}
         type="button"
         aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`}
         aria-expanded={open}
+        aria-controls={open ? 'notification-panel' : undefined}
         onClick={() => setOpen((current) => !current)}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
-        </svg>
-        {unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}
+        <Icon name="bell" size={20} />
+        {unreadCount > 0 && (
+          <span
+            className={`notification-count notification-count-pulse-${notificationPulse % 2}`}
+          >
+            {unreadCount}
+          </span>
+        )}
       </button>
       {open && (
-        <section className="notification-panel" aria-label="Notifications">
+        <section className="notification-panel" id="notification-panel" aria-label="Notifications">
           <div className="notification-panel-heading">
             <h2>Notifications</h2>
             {unreadCount > 0 && (

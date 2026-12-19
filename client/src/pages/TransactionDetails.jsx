@@ -4,16 +4,39 @@ import Alert from '../components/Alert'
 import Button from '../components/Button'
 import ComplaintStatusBadge from '../components/ComplaintStatusBadge'
 import EmptyState from '../components/EmptyState'
-import Loader from '../components/Loader'
 import Modal from '../components/Modal'
 import OtpVerificationModal from '../components/OtpVerificationModal'
+import { SkeletonCard } from '../components/Skeleton'
 import StatusBadge from '../components/StatusBadge'
+import TransactionStatusAnimation from '../components/TransactionStatusAnimation'
 import TrustBadge from '../components/TrustBadge'
 import { useAuth } from '../context/useAuth'
 import { create as createReview } from '../services/reviews'
 import { create as createComplaint } from '../services/complaints'
 import { getById } from '../services/transactions'
 import { formatDate, formatMoney } from '../utils/format'
+
+function getInitials(name) {
+  return (name || 'User')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+}
+
+function getTimelineStatus(status) {
+  const statuses = {
+    completed: ['Payment completed', 'The Transaction is complete.'],
+    approved: ['Payment completed', 'The Transaction is complete.'],
+    awaiting_verification: ['Awaiting verification', 'The Sender needs to verify this payment.'],
+    on_hold: ['Under review', 'The payment is waiting for admin review.'],
+    blocked: ['Blocked for safety', 'No money was moved.'],
+    rejected: ['Not completed', 'No money was moved.'],
+    pending: ['Pending', 'The Transaction is awaiting its next step.'],
+  }
+  return statuses[status] || ['Payment status', 'Review the latest Transaction status.']
+}
 
 function PartyCard({ label, person }) {
   const personId = person?._id || person?.id
@@ -22,11 +45,18 @@ function PartyCard({ label, person }) {
     <article className="party-card">
       <div>
         <span className="party-label">{label}</span>
-        <strong>
-          {personId
-            ? <Link to={`/users/${personId}`}>{person?.name || 'Unknown user'}</Link>
-            : person?.name || 'Unknown user'}
-        </strong>
+        <div className="party-card-identity">
+          <span className="person-avatar person-avatar-small" aria-hidden="true">
+            {getInitials(person?.name)}
+          </span>
+          <div>
+            <strong>
+              {personId
+                ? <Link to={`/users/${personId}`}>{person?.name || 'Unknown user'}</Link>
+                : person?.name || 'Unknown user'}
+            </strong>
+          </div>
+        </div>
       </div>
       <TrustBadge score={person?.trustScore ?? 0} />
     </article>
@@ -211,7 +241,9 @@ function TransactionDetails() {
       {actionAlert && <Alert type={actionAlert.type}>{actionAlert.message}</Alert>}
 
       {loading ? (
-        <Loader label="Loading Transaction details…" />
+        <div className="transaction-loading" role="status" aria-label="Loading Transaction details">
+          <SkeletonCard rows={4} />
+        </div>
       ) : error ? (
         <section className="card">
           <Alert type="error">{error}</Alert>
@@ -224,12 +256,24 @@ function TransactionDetails() {
       ) : (
         <div className="profile-stack">
           <section className="card">
-            <div className="card-heading">
-              <div>
-                <p className="eyebrow">Transaction ID</p>
-                <h2 className="transaction-id">{transaction._id}</h2>
+            <div className="transaction-record-heading">
+              <div className="card-heading">
+                <div>
+                  <p className="eyebrow">Transaction ID</p>
+                  <h2 className="transaction-id">{transaction._id}</h2>
+                </div>
               </div>
-              <StatusBadge status={transaction.status} />
+              <div className="transaction-status-header">
+                <TransactionStatusAnimation
+                  status={transaction.status}
+                  amount={transaction.amount}
+                  receiverName={transaction.receiverId?.name}
+                  transactionId={transaction._id}
+                  timestamp={formatDate(transaction.createdAt)}
+                  compact
+                />
+                <StatusBadge status={transaction.status} />
+              </div>
             </div>
             <div className="detail-grid">
               <div className="detail-item"><span>Amount</span><strong>{formatMoney(transaction.amount)}</strong></div>
@@ -237,6 +281,31 @@ function TransactionDetails() {
               <div className="detail-item"><span>Created</span><strong>{formatDate(transaction.createdAt)}</strong></div>
               <div className="detail-item"><span>Last updated</span><strong>{formatDate(transaction.updatedAt)}</strong></div>
             </div>
+            <ol className="status-timeline" aria-label="Transaction timeline">
+              <li className="status-timeline-item status-timeline-complete">
+                <span className="status-timeline-mark" aria-hidden="true"><span /></span>
+                <span className="status-timeline-copy">
+                  <strong>Transaction created</strong>
+                  <span>Payment details were recorded.</span>
+                </span>
+                <time dateTime={transaction.createdAt}>{formatDate(transaction.createdAt)}</time>
+              </li>
+              <li className="status-timeline-item status-timeline-complete">
+                <span className="status-timeline-mark" aria-hidden="true"><span /></span>
+                <span className="status-timeline-copy">
+                  <strong>Automated safety check</strong>
+                  <span>The Transaction was risk-checked.</span>
+                </span>
+              </li>
+              <li className="status-timeline-item status-timeline-current">
+                <span className="status-timeline-mark" aria-hidden="true"><span /></span>
+                <span className="status-timeline-copy">
+                  <strong>{getTimelineStatus(transaction.status)[0]}</strong>
+                  <span>{getTimelineStatus(transaction.status)[1]}</span>
+                </span>
+                <time dateTime={transaction.updatedAt}>{formatDate(transaction.updatedAt)}</time>
+              </li>
+            </ol>
           </section>
 
           {(Number.isFinite(transaction.riskScore)

@@ -403,6 +403,80 @@ async function runOtpScenarios() {
     assert.equal((await User.findById(correctSender._id)).walletBalance, 4950);
     assert.equal((await User.findById(correctReceiver._id)).walletBalance, 5050);
 
+    const [concurrentSender, concurrentReceiver] = await Promise.all([
+      createUser('OTP Concurrent Sender'),
+      createUser('OTP Concurrent Receiver'),
+    ]);
+    const concurrentStart = await createOtpPayment(concurrentSender, concurrentReceiver);
+    const concurrentRecord = await Transaction.findById(concurrentStart.transaction._id)
+      .select('+otpCode');
+    const concurrentResults = await Promise.allSettled(
+      Array.from({ length: 3 }, () => transactionService.verifyOtp(
+        concurrentRecord._id,
+        concurrentSender._id,
+        concurrentRecord.otpCode,
+      )),
+    );
+    assert.equal(
+      concurrentResults.filter((result) => result.status === 'fulfilled').length,
+      1,
+    );
+    assert.equal(
+      concurrentResults.filter((result) => result.status === 'rejected').length,
+      2,
+    );
+    assert.equal(
+      (await Transaction.findById(concurrentRecord._id)).status,
+      'completed',
+    );
+    assert.equal((await User.findById(concurrentSender._id)).walletBalance, 4950);
+    assert.equal((await User.findById(concurrentReceiver._id)).walletBalance, 5050);
+
+    const [attemptSender, attemptReceiver] = await Promise.all([
+      createUser('OTP Concurrent Attempts Sender'),
+      createUser('OTP Concurrent Attempts Receiver'),
+    ]);
+    const attemptStart = await createOtpPayment(attemptSender, attemptReceiver);
+    const attemptRecord = await Transaction.findById(attemptStart.transaction._id)
+      .select('+otpCode');
+    await Promise.allSettled(
+      Array.from({ length: fraudConfig.otp.maxAttempts + 2 }, () => (
+        transactionService.verifyOtp(
+          attemptRecord._id,
+          attemptSender._id,
+          '000000',
+        )
+      )),
+    );
+    const blockedAttempts = await Transaction.findById(attemptRecord._id);
+    assert.equal(blockedAttempts.status, 'blocked');
+    assert.equal(blockedAttempts.otpAttempts, fraudConfig.otp.maxAttempts);
+
+    const [raceSender, raceReceiver] = await Promise.all([
+      createUser('OTP Cancel Race Sender'),
+      createUser('OTP Cancel Race Receiver'),
+    ]);
+    const raceStart = await createOtpPayment(raceSender, raceReceiver);
+    const raceRecord = await Transaction.findById(raceStart.transaction._id)
+      .select('+otpCode');
+    const raceResults = await Promise.allSettled([
+      transactionService.verifyOtp(raceRecord._id, raceSender._id, raceRecord.otpCode),
+      transactionService.cancelTransaction(raceRecord._id, raceSender._id),
+    ]);
+    assert.equal(
+      raceResults.filter((result) => result.status === 'fulfilled').length,
+      1,
+    );
+    const raceTransaction = await Transaction.findById(raceRecord._id);
+    if (raceTransaction.status === 'completed') {
+      assert.equal((await User.findById(raceSender._id)).walletBalance, 4950);
+      assert.equal((await User.findById(raceReceiver._id)).walletBalance, 5050);
+    } else {
+      assert.equal(raceTransaction.status, 'rejected');
+      assert.equal((await User.findById(raceSender._id)).walletBalance, 5000);
+      assert.equal((await User.findById(raceReceiver._id)).walletBalance, 5000);
+    }
+
     const [wrongSender, wrongReceiver] = await Promise.all([
       createUser('OTP Wrong Sender'),
       createUser('OTP Wrong Receiver'),

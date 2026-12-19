@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import Alert from './Alert'
 import Button from './Button'
-import Input from './Input'
 import Modal from './Modal'
+import TransactionStatusAnimation from './TransactionStatusAnimation'
 import { cancelTransaction, verifyOtp } from '../services/transactions'
 
 function OtpVerificationModal({
@@ -86,6 +86,7 @@ function OtpVerificationModal({
       )}
     >
       <div className="otp-form">
+        <TransactionStatusAnimation status="otp" compact />
         <p className="muted">Enter the 6-digit code to complete this payment.</p>
         {demoOtp && (
           <div className="otp-demo-box" role="status">
@@ -94,19 +95,41 @@ function OtpVerificationModal({
           </div>
         )}
         {error && <Alert type="error">{error}</Alert>}
-        <Input
-          id="transaction-otp"
-          label="Verification code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={6}
-          value={code}
-          onChange={(event) => {
-            setCode(event.target.value.replace(/\D/g, '').slice(0, 6))
-            setError('')
-          }}
-          error={code.length > 0 && code.length < 6 ? 'Enter all 6 digits.' : ''}
-        />
+        <div className="otp-code-field">
+          <label className="field-label" htmlFor="transaction-otp">Verification code</label>
+          <div className="otp-code-visual" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span
+                className={[
+                  code[index] ? 'otp-code-filled' : '',
+                  code.length === index ? 'otp-code-current' : '',
+                ].filter(Boolean).join(' ')}
+                key={index}
+              >
+                {code[index] || ''}
+              </span>
+            ))}
+          </div>
+          <input
+            className="input otp-code-input"
+            id="transaction-otp"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            value={code}
+            aria-label="6-digit verification code"
+            aria-invalid={Boolean(error || (code.length > 0 && code.length < 6))}
+            aria-describedby={code.length > 0 && code.length < 6 ? 'transaction-otp-error' : undefined}
+            onChange={(event) => {
+              setCode(event.target.value.replace(/\D/g, '').slice(0, 6))
+              setError('')
+            }}
+          />
+          {code.length > 0 && code.length < 6 && (
+            <span className="field-error" id="transaction-otp-error">Enter all 6 digits.</span>
+          )}
+        </div>
         <p className="otp-attempts">Attempts remaining: {attemptsLeft}</p>
       </div>
     </Modal>

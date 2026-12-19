@@ -2,12 +2,21 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Alert from '../components/Alert'
 import EmptyState from '../components/EmptyState'
-import Loader from '../components/Loader'
 import Pagination from '../components/Pagination'
 import TrustBadge from '../components/TrustBadge'
 import { received } from '../services/reviews'
 import { publicProfile } from '../services/users'
 import { formatDate } from '../utils/format'
+import { SkeletonCard } from '../components/Skeleton'
+
+function getInitials(name) {
+  return (name || 'User')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+}
 
 function PublicProfile() {
   const { id } = useParams()
@@ -55,7 +64,10 @@ function PublicProfile() {
       </header>
 
       {loading ? (
-        <Loader label="Loading public profile…" />
+        <div className="public-profile-loading" role="status" aria-label="Loading public profile">
+          <SkeletonCard rows={3} />
+          <SkeletonCard rows={4} />
+        </div>
       ) : error ? (
         <section className="card"><Alert type="error">{error}</Alert></section>
       ) : !profile || !reviews ? (
@@ -66,8 +78,15 @@ function PublicProfile() {
         <>
           <section className="card public-profile-card">
             <div className="public-profile-person">
-              <p className="eyebrow">Receiver profile</p>
-              <h2>{profile.name}</h2>
+              <div className="public-profile-identity">
+                <span className="person-avatar person-avatar-large" aria-hidden="true">
+                  {getInitials(profile.name)}
+                </span>
+                <div>
+                  <p className="eyebrow">Receiver profile</p>
+                  <h2>{profile.name}</h2>
+                </div>
+              </div>
               <p className="muted">Member since {formatDate(profile.memberSince)}</p>
             </div>
             <TrustBadge score={profile.trustScore} level={profile.trustLevel} size="large" />
@@ -92,7 +111,12 @@ function PublicProfile() {
                   {reviews.items.map((review) => (
                     <article className="public-review" key={review._id}>
                       <div className="public-review-heading">
-                        <strong>{review.reviewerName}</strong>
+                        <span className="public-review-author">
+                          <span className="person-avatar person-avatar-small" aria-hidden="true">
+                            {getInitials(review.reviewerName)}
+                          </span>
+                          <strong>{review.reviewerName}</strong>
+                        </span>
                         <span className="review-rating">{review.rating} / 5 stars</span>
                       </div>
                       <time dateTime={review.createdAt}>{formatDate(review.createdAt)}</time>

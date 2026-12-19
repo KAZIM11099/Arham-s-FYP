@@ -74,11 +74,11 @@ function FeatureImportance({ importances }) {
     <div className="admin-chart admin-chart-importance">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} layout="vertical" margin={{ left: 8, right: 12 }}>
-          <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-          <XAxis type="number" domain={[0, 1]} tick={{ fontSize: 10 }} />
-          <YAxis type="category" dataKey="feature" width={142} tick={{ fontSize: 10 }} />
-          <Tooltip formatter={(value) => Number(value).toFixed(3)} />
-          <Bar dataKey="importance" name="Importance" fill="#466f89" radius={[0, 5, 5, 0]} />
+          <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />
+          <XAxis type="number" domain={[0, 1]} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={{ stroke: 'var(--border)' }} />
+          <YAxis type="category" dataKey="feature" width={142} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
+          <Tooltip formatter={(value) => Number(value).toFixed(3)} contentStyle={{ color: 'var(--text)', background: 'var(--surface)', borderColor: 'var(--border)', borderRadius: '12px' }} labelStyle={{ color: 'var(--text)' }} />
+          <Bar dataKey="importance" name="Importance" fill="var(--info)" radius={[0, 5, 5, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

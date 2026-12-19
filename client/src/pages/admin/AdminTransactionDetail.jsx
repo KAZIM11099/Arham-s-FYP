@@ -29,7 +29,7 @@ function RiskBar({ label, value }) {
     <div className="admin-risk-compare-item">
       <span>{label}</span>
       <div className="admin-risk-track">
-        <span className="admin-risk-fill risk-neutral" style={{ width: `${score * 100}%` }} />
+        <span className="admin-risk-fill risk-neutral" style={{ '--risk-progress': score }} />
       </div>
       <strong>{score.toFixed(3)}</strong>
     </div>
@@ -182,7 +182,7 @@ function AdminTransactionDetail() {
                   return (
                     <div className="admin-module-risk" key={key}>
                       <div><span>{label}</span><strong>{value.toFixed(3)}</strong></div>
-                      <div className="admin-risk-track"><span className="admin-risk-fill risk-neutral" style={{ width: `${Math.min(value, 1) * 100}%` }} /></div>
+                      <div className="admin-risk-track"><span className="admin-risk-fill risk-neutral" style={{ '--risk-progress': Math.min(value, 1) }} /></div>
                     </div>
                   )
                 })}

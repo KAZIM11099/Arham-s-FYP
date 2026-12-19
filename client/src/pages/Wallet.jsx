@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
+import AnimatedMoney from '../components/AnimatedMoney'
 import Alert from '../components/Alert'
 import Button from '../components/Button'
 import EmptyState from '../components/EmptyState'
 import Input from '../components/Input'
-import Loader from '../components/Loader'
 import Pagination from '../components/Pagination'
+import { SkeletonRow } from '../components/Skeleton'
 import { useAuth } from '../context/useAuth'
 import * as walletService from '../services/wallet'
 import { formatDate, formatMoney } from '../utils/format'
@@ -120,7 +121,7 @@ function Wallet() {
         <section className="card wallet-balance-card">
           <div>
             <p>Available balance</p>
-            <strong>{formatMoney(balance)}</strong>
+            <strong><AnimatedMoney amount={balance} /></strong>
           </div>
           <span className="wallet-balance-mark" aria-hidden="true">PKR</span>
         </section>
@@ -184,14 +185,16 @@ function Wallet() {
             </div>
           </div>
           {loading ? (
-            <Loader label="Loading wallet history…" />
+            <div className="topup-loading" role="status" aria-label="Loading wallet history">
+              {[0, 1, 2].map((row) => <SkeletonRow key={row} avatar={false} />)}
+            </div>
           ) : pageError ? null : topUps.length === 0 ? (
             <EmptyState title="No top-ups yet">
               Wallet additions will appear here after you add funds.
             </EmptyState>
           ) : (
             <>
-              <div className="topup-list">
+              <div className="topup-list" aria-label="Top-up history">
                 {topUps.map((topUp) => (
                   <div className="topup-row" key={topUp._id}>
                     <div>

@@ -6,17 +6,23 @@ import {
 } from 'recharts'
 import { getCharts, getStats, listTransactions } from '../../services/admin'
 import { formatDate, formatMoney } from '../../utils/format'
+import AnimatedValue from '../../components/AnimatedValue'
 import {
   AdminLoadState, AdminPageHeader, AdminPanel, AdminStatus, PersonName, RiskMeter,
 } from './shared'
 import { useSocket } from '../../hooks/useSocket'
 
-const decisionColors = ['#176b5b', '#a88a20', '#db853c', '#c64040']
+const decisionColors = [
+  'var(--success)',
+  'var(--warning)',
+  'var(--trust-orange)',
+  'var(--danger)',
+]
 const trustColors = {
-  'Highly Trusted': '#218653',
-  Trusted: '#8a9b28',
-  Caution: '#d56b27',
-  Risky: '#c64040',
+  'Highly Trusted': 'var(--trust-green)',
+  Trusted: 'var(--trust-yellow)',
+  Caution: 'var(--trust-orange)',
+  Risky: 'var(--trust-red)',
 }
 const fraudLabels = {
   ato: 'Account Takeover',
@@ -25,11 +31,11 @@ const fraudLabels = {
   unknown: 'Unknown',
 }
 
-function StatCard({ label, value, note, tone }) {
+function StatCard({ label, value, note, tone, formatter }) {
   return (
     <article className={`admin-stat-card ${tone || ''}`}>
       <span>{label}</span>
-      <strong>{value}</strong>
+      <strong><AnimatedValue value={value} formatter={formatter} /></strong>
       {note && <small>{note}</small>}
     </article>
   )
@@ -109,11 +115,11 @@ function AdminOverview() {
       />
       <AdminLoadState loading={loading} error={error} empty={!data.stats} emptyTitle="Dashboard unavailable">
         <div className="admin-stat-grid">
-          <StatCard label="Users" value={stats.users.total.toLocaleString()} note={`${stats.users.active} active · ${stats.users.suspended} suspended`} />
-          <StatCard label="Transactions" value={stats.transactions.total.toLocaleString()} note={`${stats.transactions.completed} completed`} />
-          <StatCard label="Flagged" value={(stats.transactions.onHold + stats.transactions.blocked).toLocaleString()} note="Currently on hold or blocked" tone="orange" />
-          <StatCard label="Fraud rate" value={`${stats.fraudRate.toFixed(1)}%`} note="Includes admin-decided holds" tone="red" />
-          <StatCard label="Completed volume" value={formatMoney(stats.totalVolume)} />
+          <StatCard label="Users" value={stats.users.total} note={`${stats.users.active} active · ${stats.users.suspended} suspended`} />
+          <StatCard label="Transactions" value={stats.transactions.total} note={`${stats.transactions.completed} completed`} />
+          <StatCard label="Flagged" value={stats.transactions.onHold + stats.transactions.blocked} note="Currently on hold or blocked" tone="orange" />
+          <StatCard label="Fraud rate" value={stats.fraudRate} formatter={(value) => `${value.toFixed(1)}%`} note="Includes admin-decided holds" tone="red" />
+          <StatCard label="Completed volume" value={stats.totalVolume} formatter={formatMoney} />
           <StatCard label="Pending complaints" value={stats.pendingComplaints} note="Awaiting review" tone="orange" />
           <StatCard label="Flagged reviews" value={stats.flaggedReviews} note="Visible to the admin team" />
         </div>
@@ -123,13 +129,13 @@ function AdminOverview() {
             <div className="admin-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={charts.perDay}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(value) => value.slice(5)} />
-                  <YAxis allowDecimals={false} width={30} />
-                  <Tooltip />
-                  <Legend />
-                  <Line type="monotone" dataKey="completed" name="Completed" stroke="#176b5b" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="flagged" name="On hold / blocked" stroke="#c64040" strokeWidth={2} dot={false} />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={{ stroke: 'var(--border)' }} tickFormatter={(value) => value.slice(5)} />
+                  <YAxis allowDecimals={false} width={30} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ color: 'var(--text)', background: 'var(--surface)', borderColor: 'var(--border)', borderRadius: '12px' }} labelStyle={{ color: 'var(--text)' }} />
+                  <Legend wrapperStyle={{ color: 'var(--text-muted)', fontSize: 12 }} />
+                  <Line type="monotone" dataKey="completed" name="Completed" stroke="var(--success)" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="flagged" name="On hold / blocked" stroke="var(--danger)" strokeWidth={2} dot={false} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -141,8 +147,8 @@ function AdminOverview() {
                   <Pie data={decisions} dataKey="value" nameKey="name" innerRadius={55} outerRadius={88} paddingAngle={3}>
                     {decisions.map((entry, index) => <Cell key={entry.name} fill={decisionColors[index]} />)}
                   </Pie>
-                  <Tooltip />
-                  <Legend />
+                  <Tooltip contentStyle={{ color: 'var(--text)', background: 'var(--surface)', borderColor: 'var(--border)', borderRadius: '12px' }} labelStyle={{ color: 'var(--text)' }} />
+                  <Legend wrapperStyle={{ color: 'var(--text-muted)', fontSize: 12 }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -151,12 +157,12 @@ function AdminOverview() {
             <div className="admin-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={trustLevels}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                  <YAxis allowDecimals={false} />
-                  <Tooltip />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={{ stroke: 'var(--border)' }} />
+                  <YAxis allowDecimals={false} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ color: 'var(--text)', background: 'var(--surface)', borderColor: 'var(--border)', borderRadius: '12px' }} labelStyle={{ color: 'var(--text)' }} />
                   <Bar dataKey="value" name="Users" radius={[5, 5, 0, 0]}>
-                    {trustLevels.map((entry) => <Cell key={entry.name} fill={trustColors[entry.name]} />)}
+                    {trustLevels.map((entry) => <Cell key={entry.name} fill={trustColors[entry.name] || 'var(--primary)'} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -166,11 +172,11 @@ function AdminOverview() {
             <div className="admin-chart">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={flags} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" width={142} tick={{ fontSize: 10 }} />
-                  <Tooltip />
-                  <Bar dataKey="value" name="Transactions" fill="#466f89" radius={[0, 5, 5, 0]} />
+                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={{ stroke: 'var(--border)' }} />
+                  <YAxis type="category" dataKey="name" width={142} tick={{ fill: 'var(--text-muted)', fontSize: 10 }} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ color: 'var(--text)', background: 'var(--surface)', borderColor: 'var(--border)', borderRadius: '12px' }} labelStyle={{ color: 'var(--text)' }} />
+                  <Bar dataKey="value" name="Transactions" fill="var(--info)" radius={[0, 5, 5, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

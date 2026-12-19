@@ -1,0 +1,2503 @@
+.dashboard-grid {
+  gap: var(--space-5);
+}
+
+.balance-card {
+  display: flex;
+  min-height: 16rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(var(--space-6), 4vw, var(--space-10));
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 30%, transparent);
+  border-radius: var(--radius-panel);
+  color: var(--wallet-text);
+  background:
+    radial-gradient(circle at 90% 15%, color-mix(in srgb, var(--accent-blue) 20%, transparent), transparent 12rem),
+    linear-gradient(130deg, var(--wallet-gradient-start), var(--wallet-gradient-end));
+  box-shadow: var(--shadow-raised);
+}
+
+.balance-card h2 {
+  margin: var(--space-2) 0;
+  color: var(--wallet-text);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+  letter-spacing: -0.045em;
+}
+
+.balance-card .eyebrow,
+.balance-card .balance-subtitle {
+  color: var(--wallet-text-muted);
+}
+
+.balance-card .balance-actions {
+  margin-top: var(--space-5);
+}
+
+.balance-card .button-secondary {
+  border-color: color-mix(in srgb, var(--wallet-text) 28%, transparent);
+  color: var(--wallet-text);
+  background: color-mix(in srgb, var(--wallet-text) 10%, transparent);
+}
+
+.balance-card .button-secondary:hover {
+  background: color-mix(in srgb, var(--wallet-text) 18%, transparent);
+}
+
+.balance-trust-chip {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--wallet-text) 28%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--wallet-text);
+  background: color-mix(in srgb, var(--wallet-text) 10%, transparent);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.balance-trust-chip svg {
+  stroke: currentColor;
+}
+
+.trust-card {
+  min-height: 16rem;
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+}
+
+.dashboard-bottom {
+  margin-top: var(--space-5);
+}
+
+.recent-list {
+  display: grid;
+}
+
+.recent-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+  animation: fade-rise var(--dur-base) var(--ease-out-soft) both;
+}
+
+.recent-row:first-child {
+  border-top: 0;
+}
+
+.recent-loading,
+.topup-loading {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.recent-row:nth-child(2) {
+  animation-delay: var(--delay-list-step);
+}
+
+.recent-row:nth-child(3) {
+  animation-delay: calc(var(--delay-list-step) * 2);
+}
+
+.recent-row:nth-child(4) {
+  animation-delay: calc(var(--delay-list-step) * 3);
+}
+
+.recent-row:nth-child(5) {
+  animation-delay: calc(var(--delay-list-step) * 4);
+}
+
+.recent-row:hover .transaction-person strong {
+  color: var(--primary);
+}
+
+.transaction-person {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.transaction-person > div,
+.transaction-person-copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.transaction-person strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-person span,
+.transaction-date {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.person-avatar {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 40%, transparent);
+  border-radius: 50%;
+  color: var(--primary-contrast);
+  background: linear-gradient(145deg, var(--avatar-gradient-start), var(--avatar-gradient-end));
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.person-avatar-small {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.68rem;
+}
+
+.transaction-amount {
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.amount-negative {
+  color: var(--text);
+}
+
+.amount-positive {
+  color: var(--success);
+}
+
+.transaction-amount .amount-sign {
+  margin-right: var(--space-1);
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.protected-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.protected-strip-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.protected-strip > span:last-child {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.protected-strip strong {
+  font-size: 0.78rem;
+}
+
+.protected-strip small {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.wallet-balance-card {
+  position: relative;
+  min-height: 10rem;
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 32%, transparent);
+  border-radius: var(--radius-panel);
+  color: var(--wallet-text);
+  background:
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--accent-blue) 18%, transparent), transparent 8rem),
+    linear-gradient(130deg, var(--wallet-gradient-start), var(--wallet-gradient-end));
+  box-shadow: var(--shadow-raised);
+}
+
+.wallet-balance-card p {
+  margin: 0 0 var(--space-2);
+  color: var(--wallet-text-muted);
+  font-size: 0.8rem;
+}
+
+.wallet-balance-card strong {
+  color: var(--wallet-text);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+
+.wallet-balance-mark {
+  position: absolute;
+  right: var(--space-6);
+  bottom: var(--space-5);
+  color: color-mix(in srgb, var(--wallet-text) 68%, transparent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.quick-amount {
+  min-height: var(--target-touch);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  transition:
+    background-color var(--dur-fast) var(--ease-out-soft),
+    border-color var(--dur-fast) var(--ease-out-soft),
+    color var(--dur-fast) var(--ease-out-soft),
+    transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.quick-amount:hover,
+.quick-amount-active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.quick-amount:active {
+  transform: scale(0.97);
+}
+
+.topup-row {
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-color: var(--border);
+}
+
+.topup-row > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.topup-row strong {
+  color: var(--success);
+  font-variant-numeric: tabular-nums;
+}
+
+.topup-row span {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.send-card {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+}
+
+.send-form {
+  gap: var(--space-5);
+}
+
+.send-form > .field {
+  gap: var(--space-2);
+}
+
+.search-wrap {
+  gap: var(--space-2);
+}
+
+.search-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.filter-label {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.search-loading .spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  border: 2px solid var(--border);
+  border-right-color: var(--primary);
+  border-radius: 50%;
+  animation: spin var(--dur-spinner) var(--ease-linear) infinite;
+}
+
+.receiver-results {
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.receiver-option {
+  display: grid;
+  min-height: 4.5rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-content: initial;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  color: var(--text);
+  background: var(--surface);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-soft),
+    background-color var(--dur-fast) var(--ease-out-soft),
+    transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.receiver-option:hover {
+  border-color: color-mix(in srgb, var(--primary) 52%, var(--border));
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.receiver-option-name {
+  min-width: 0;
+}
+
+.receiver-option-name strong {
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receiver-option-name span {
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-receiver {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.selected-receiver p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.selected-receiver strong {
+  font-size: 0.84rem;
+}
+
+.selected-receiver strong a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.selected-receiver strong a:hover {
+  color: var(--primary);
+}
+
+.send-summary {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.send-summary-heading {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.send-summary-amount {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+
+.send-summary dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.send-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.send-summary dt {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.send-summary dd {
+  max-width: 65%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.send-form > .form-actions .button {
+  min-width: min(100%, 12rem);
+}
+
+.payment-result-content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.payment-result-alert {
+  margin: 0;
+}
+
+.payment-result-receipt {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.payment-result-receiver {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.payment-result-receiver span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.payment-result-receiver strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.payment-result-receipt .transaction-receipt-details {
+  margin-top: 0;
+  padding-top: var(--space-3);
+}
+
+.payment-success-animation {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.payment-success-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.payment-success-glow {
+  opacity: 0.1;
+  transform-box: view-box;
+  transform-origin: 50% 42.2%;
+  transition: opacity var(--dur-slow) var(--ease-out-soft);
+}
+
+.payment-success-glow-final {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 50% 42.2%;
+  transform: scale(0.7);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft),
+    transform var(--dur-payment-glow) var(--ease-out-soft);
+}
+
+.payment-success-animation.is-complete .payment-success-glow {
+  opacity: 0;
+}
+
+.payment-success-animation.is-complete .payment-success-glow-final {
+  opacity: 0.85;
+  transform: scale(1.15);
+}
+
+.payment-success-orbit-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 32%, transparent);
+  stroke-dasharray: 5 7;
+  stroke-width: 1.5;
+  transform-box: view-box;
+  transform-origin: 50% 42.2%;
+}
+
+.payment-success-orbit {
+  transform-box: view-box;
+  transform-origin: 50% 42.2%;
+  animation: payment-success-spin var(--dur-payment-orbit) var(--ease-linear) infinite;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-slow) var(--ease-out-soft);
+}
+
+.payment-success-orbit circle:nth-child(1) { fill: var(--accent-blue); }
+.payment-success-orbit circle:nth-child(2) { fill: var(--primary); }
+.payment-success-orbit circle:nth-child(3) { fill: var(--success); }
+
+.payment-success-animation.is-verifying .payment-success-orbit,
+.payment-success-animation.is-complete .payment-success-orbit {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.payment-success-ring {
+  fill: color-mix(in srgb, var(--surface-2) 85%, transparent);
+  stroke: color-mix(in srgb, var(--primary) 35%, transparent);
+  stroke-width: 3;
+  transform-box: view-box;
+  transform-origin: 50% 42.2%;
+  transition:
+    fill var(--dur-slow) var(--ease-out-soft),
+    stroke var(--dur-slow) var(--ease-out-soft),
+    transform var(--dur-slow) var(--ease-spring);
+}
+
+.payment-success-animation.is-complete .payment-success-ring {
+  fill: color-mix(in srgb, var(--success-soft) 55%, var(--surface));
+  stroke: color-mix(in srgb, var(--success) 55%, transparent);
+  transform: scale(1.06);
+}
+
+.payment-success-arc {
+  fill: none;
+  stroke: var(--primary);
+  stroke-dasharray: 503;
+  stroke-dashoffset: 380;
+  stroke-linecap: round;
+  stroke-width: 4.5;
+  transform-box: view-box;
+  transform: rotate(-90deg);
+  transform-origin: 50% 42.2%;
+}
+
+.payment-success-animation.is-processing .payment-success-arc {
+  animation: payment-success-arc-spin var(--dur-payment-arc) var(--ease-linear) infinite;
+}
+
+.payment-success-animation.is-verifying .payment-success-arc,
+.payment-success-animation.is-complete .payment-success-arc {
+  stroke: var(--success);
+  stroke-dashoffset: 0;
+}
+
+.payment-success-disc {
+  fill: var(--success);
+  opacity: 0;
+  transform-box: view-box;
+  transform: scale(0);
+  transform-origin: 50% 42.2%;
+  transition:
+    opacity var(--dur-payment-disc-fade) var(--ease-out-soft),
+    transform var(--dur-payment-disc) var(--ease-spring);
+}
+
+.payment-success-animation.is-complete .payment-success-disc {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.payment-success-check {
+  fill: none;
+  stroke: var(--wallet-text);
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 8.5;
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out-soft) var(--delay-payment-check);
+}
+
+.payment-success-animation.is-complete .payment-success-check {
+  stroke-dashoffset: 0;
+}
+
+.payment-success-shockwave {
+  fill: none;
+  opacity: 0;
+  stroke: var(--success);
+  stroke-width: 2.5;
+  transform-box: view-box;
+  transform: scale(0.8);
+  transform-origin: 50% 42.2%;
+}
+
+.payment-success-animation.is-complete .payment-success-shockwave-one {
+  animation: payment-success-shockwave var(--dur-payment-wave) var(--ease-out-soft) var(--delay-payment-wave) both;
+}
+
+.payment-success-animation.is-complete .payment-success-shockwave-two {
+  stroke: var(--accent-blue);
+  stroke-width: 1.5;
+  animation: payment-success-shockwave var(--dur-payment-wave-secondary) var(--ease-out-soft) var(--delay-payment-wave-secondary) both;
+}
+
+.payment-success-particle {
+  fill: var(--success);
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 50% 42.2%;
+}
+
+.payment-success-particle:nth-child(4n + 2) { fill: var(--accent-blue); }
+.payment-success-particle:nth-child(4n + 3) { fill: var(--primary); }
+.payment-success-particle:nth-child(4n) { fill: var(--text); }
+
+.payment-success-animation.is-complete .payment-success-particle {
+  animation: payment-success-particle var(--dur-payment-particles) var(--ease-out-soft) var(--delay-payment-particles) both;
+}
+
+.payment-success-wordmark {
+  fill: var(--text);
+  font-family: var(--font-ui);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -1.4px;
+  opacity: 0.42;
+  transform: translateY(6px);
+  transform-box: view-box;
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft) var(--delay-payment-wordmark),
+    transform var(--dur-payment-wordmark) var(--ease-out-soft) var(--delay-payment-wordmark);
+}
+
+.payment-success-wordmark tspan:last-child {
+  fill: var(--primary);
+  transition: fill var(--dur-slow) var(--ease-out-soft) var(--delay-payment-wordmark);
+}
+
+.payment-success-animation.is-complete .payment-success-wordmark {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.payment-success-animation.is-complete .payment-success-wordmark tspan:last-child {
+  fill: var(--success);
+}
+
+.payment-success-caption,
+.payment-success-amount {
+  opacity: 0;
+  transform: translateY(var(--space-2));
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+
+.payment-success-caption {
+  fill: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.payment-success-amount {
+  fill: var(--text);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.payment-success-animation.is-complete .payment-success-caption,
+.payment-success-animation.is-complete .payment-success-amount {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes payment-success-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes payment-success-arc-spin {
+  0% { transform: rotate(-90deg); stroke-dashoffset: 380; }
+  50% { transform: rotate(90deg); stroke-dashoffset: 250; }
+  100% { transform: rotate(270deg); stroke-dashoffset: 380; }
+}
+
+@keyframes payment-success-shockwave {
+  0% { opacity: 0.85; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(2.15); }
+}
+
+@keyframes payment-success-particle {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1); }
+}
+
+@keyframes hold-animation-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hold-animation-arc-spin {
+  0% { transform: rotate(-90deg); stroke-dashoffset: 185; }
+  50% { transform: rotate(90deg); stroke-dashoffset: 120; }
+  100% { transform: rotate(270deg); stroke-dashoffset: 185; }
+}
+
+@keyframes hold-animation-breathe {
+  0% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+@keyframes hold-animation-particle {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  30% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(var(--hold-tx), var(--hold-ty)) scale(1); }
+}
+
+@keyframes hold-animation-clock-tick {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rejected-animation-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(calc(var(--space-2) * -1)); }
+  40% { transform: translateX(var(--space-2)); }
+  60% { transform: translateX(calc(var(--space-1) * -1)); }
+  80% { transform: translateX(var(--space-1)); }
+}
+
+@keyframes rejected-animation-shockwave {
+  0% { opacity: 0.85; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(2.05); }
+}
+
+@keyframes rejected-animation-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--reject-tx), var(--reject-ty)) scale(1); }
+}
+
+.transaction-status {
+  --status-color: var(--info);
+  --status-soft: var(--info-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--status-color) 25%, var(--border));
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--status-soft) 55%, var(--surface));
+}
+
+.transaction-status-completed {
+  --status-color: var(--success);
+  --status-soft: var(--success-soft);
+}
+
+.transaction-status-otp {
+  --status-color: var(--info);
+  --status-soft: var(--info-soft);
+}
+
+.transaction-status-hold,
+.transaction-status-pending {
+  --status-color: var(--warning);
+  --status-soft: var(--warning-soft);
+}
+
+.hold-animation {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hold-animation-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--font-ui);
+}
+
+.hold-animation-glow {
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft),
+    transform var(--dur-slow) var(--ease-out-soft);
+}
+
+.hold-animation-glow-blue {
+  opacity: 0.45;
+}
+
+.hold-animation-glow-amber {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.hold-animation-hold .hold-animation-glow-blue {
+  opacity: 0;
+}
+
+.hold-animation-hold .hold-animation-glow-amber {
+  opacity: 0.75;
+  transform: scale(1.08);
+}
+
+.hold-animation-orbit-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 25%, transparent);
+  stroke-dasharray: 3 5;
+  stroke-width: 1;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+}
+
+.hold-animation-transfer-orbit {
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  animation: hold-animation-spin var(--dur-payment-orbit) var(--ease-linear) infinite;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+
+.hold-animation-pausing .hold-animation-orbit-track,
+.hold-animation-pausing .hold-animation-transfer-orbit,
+.hold-animation-hold .hold-animation-orbit-track,
+.hold-animation-hold .hold-animation-transfer-orbit {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.hold-animation-ring {
+  fill: var(--surface-2);
+  fill-opacity: 0.8;
+  stroke: color-mix(in srgb, var(--primary) 25%, var(--border));
+  stroke-width: 2;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transition:
+    fill var(--dur-base) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.hold-animation-hold .hold-animation-ring {
+  fill: var(--warning-soft);
+  fill-opacity: 0.8;
+  stroke: color-mix(in srgb, var(--warning) 45%, var(--border));
+  transform: scale(1.04);
+}
+
+.hold-animation-progress {
+  fill: none;
+  stroke: var(--primary);
+  stroke-dasharray: 245;
+  stroke-dashoffset: 185;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: rotate(-90deg);
+  transition:
+    stroke-dashoffset var(--dur-slow) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.hold-animation-sending .hold-animation-progress {
+  animation: hold-animation-arc-spin var(--dur-payment-arc) var(--ease-linear) infinite;
+}
+
+.hold-animation-pausing .hold-animation-progress,
+.hold-animation-hold .hold-animation-progress {
+  stroke: var(--warning);
+  stroke-dashoffset: 65;
+}
+
+.hold-animation-hold .hold-animation-progress {
+  transform: rotate(-90deg) scale(1.04);
+}
+
+.hold-animation-disc {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: scale(0);
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.hold-animation-hold .hold-animation-disc {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hold-animation-pulse {
+  fill: none;
+  stroke: var(--trust-yellow);
+  stroke-width: 1.25;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+}
+
+.hold-animation-hold .hold-animation-pulse-one {
+  animation: hold-animation-breathe var(--dur-hold-pulse) var(--ease-out-soft) var(--delay-status-shield) infinite;
+}
+
+.hold-animation-hold .hold-animation-pulse-two {
+  stroke: var(--warning);
+  stroke-width: 1;
+  animation: hold-animation-breathe var(--dur-hold-pulse) var(--ease-out-soft) var(--delay-hold-second-pulse) infinite;
+}
+
+.hold-animation-particle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hold-animation-hold .hold-animation-particle {
+  animation: hold-animation-particle var(--dur-hold-particle) var(--ease-out-soft) var(--delay-hold-particle) both;
+}
+
+.hold-animation-clock {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: scale(0.4);
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft) var(--delay-status-shield),
+    transform var(--dur-base) var(--ease-spring) var(--delay-status-shield);
+}
+
+.hold-animation-hold .hold-animation-clock {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hold-animation-clock-ring {
+  fill: none;
+  stroke: var(--primary-contrast);
+  stroke-width: 1.75;
+  opacity: 0.92;
+}
+
+.hold-animation-clock-tick,
+.hold-animation-clock-hour,
+.hold-animation-clock-minute {
+  stroke: var(--primary-contrast);
+  stroke-linecap: round;
+}
+
+.hold-animation-clock-tick {
+  stroke-width: 1.25;
+  opacity: 0.7;
+}
+
+.hold-animation-clock-hour {
+  stroke-width: 2.25;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: rotate(300deg);
+}
+
+.hold-animation-clock-minute {
+  stroke-width: 1.75;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+}
+
+.hold-animation-hold .hold-animation-clock-minute {
+  animation:
+    hold-animation-clock-tick var(--dur-hold-clock) var(--ease-step-clock) var(--delay-hold-clock-tick) infinite;
+}
+
+.hold-animation-clock-pivot {
+  fill: var(--primary-contrast);
+}
+
+.hold-animation-wordmark {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  opacity: 0.4;
+  transform: translateY(3px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft) 250ms,
+    transform var(--dur-slow) var(--ease-out-soft) 250ms;
+}
+
+.hold-animation-wordmark-pay {
+  fill: var(--primary);
+  transition: fill var(--dur-base) var(--ease-out-soft) 250ms;
+}
+
+.hold-animation-hold .hold-animation-wordmark {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hold-animation-hold .hold-animation-wordmark-pay {
+  fill: var(--warning);
+}
+
+.rejected-animation {
+  width: min(100%, 28rem);
+  aspect-ratio: 20 / 17;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.rejected-animation-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-ui);
+}
+
+.rejected-animation-glow {
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft),
+    transform var(--dur-slow) var(--ease-out-soft);
+}
+
+.rejected-animation-glow-blue {
+  opacity: 0.45;
+}
+
+.rejected-animation-glow-red {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.rejected-animation-rejected .rejected-animation-glow-blue {
+  opacity: 0;
+}
+
+.rejected-animation-rejected .rejected-animation-glow-red {
+  opacity: 0.8;
+  transform: scale(1.08);
+}
+
+.rejected-animation-orbit-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 25%, transparent);
+  stroke-dasharray: 3 5;
+  stroke-width: 1;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+}
+
+.rejected-animation-transfer-orbit {
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  animation: hold-animation-spin var(--dur-payment-orbit) var(--ease-linear) infinite;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+
+.rejected-animation-intercept .rejected-animation-orbit-track,
+.rejected-animation-rejected .rejected-animation-orbit-track {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.rejected-animation-intercept .rejected-animation-transfer-orbit,
+.rejected-animation-rejected .rejected-animation-transfer-orbit {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.rejected-animation-seal {
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+}
+
+.rejected-animation-rejected .rejected-animation-seal {
+  animation: rejected-animation-shake var(--dur-reject-shake) var(--ease-out-soft) var(--delay-status-shield) both;
+}
+
+.rejected-animation-ring {
+  fill: var(--surface-2);
+  fill-opacity: 0.8;
+  stroke: color-mix(in srgb, var(--primary) 25%, var(--border));
+  stroke-width: 2;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transition:
+    fill var(--dur-base) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.rejected-animation-rejected .rejected-animation-ring {
+  fill: var(--danger-soft);
+  fill-opacity: 0.8;
+  stroke: color-mix(in srgb, var(--danger) 45%, var(--border));
+  transform: scale(1.04);
+}
+
+.rejected-animation-progress {
+  fill: none;
+  stroke: var(--primary);
+  stroke-dasharray: 245;
+  stroke-dashoffset: 185;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: rotate(-90deg);
+  transition:
+    stroke-dashoffset var(--dur-payment-arc) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.rejected-animation-sending .rejected-animation-progress {
+  animation: hold-animation-arc-spin var(--dur-payment-arc) var(--ease-linear) infinite;
+}
+
+.rejected-animation-intercept .rejected-animation-progress,
+.rejected-animation-rejected .rejected-animation-progress {
+  stroke: var(--danger);
+  stroke-dashoffset: 0;
+}
+
+.rejected-animation-rejected .rejected-animation-progress {
+  transform: rotate(-90deg) scale(1.04);
+}
+
+.rejected-animation-disc {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: scale(0);
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.rejected-animation-rejected .rejected-animation-disc {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.rejected-animation-cross {
+  fill: none;
+  stroke: var(--danger-contrast);
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  stroke-linecap: round;
+  stroke-width: 4.5;
+  transition: stroke-dashoffset var(--dur-status-check) var(--ease-out-soft);
+}
+
+.rejected-animation-cross-one {
+  transition-delay: var(--delay-reject-cross-one);
+}
+
+.rejected-animation-cross-two {
+  transition-delay: var(--delay-reject-cross-two);
+}
+
+.rejected-animation-rejected .rejected-animation-cross {
+  stroke-dashoffset: 0;
+}
+
+.rejected-animation-shockwave {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 100px 72px;
+  transform: scale(0.8);
+}
+
+.rejected-animation-rejected .rejected-animation-shockwave-one {
+  animation:
+    rejected-animation-shockwave var(--dur-reject-shockwave-first) var(--ease-out-soft) var(--delay-reject-shockwave) forwards;
+}
+
+.rejected-animation-rejected .rejected-animation-shockwave-two {
+  stroke-width: 1;
+  animation: rejected-animation-shockwave var(--dur-reject-shockwave) var(--ease-out-soft) var(--delay-reject-shockwave-second) forwards;
+}
+
+.rejected-animation-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rejected-animation-rejected .rejected-animation-spark {
+  animation: rejected-animation-spark var(--dur-reject-spark) var(--ease-out-soft) var(--delay-reject-spark) forwards;
+}
+
+.rejected-animation-wordmark {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  opacity: 0.4;
+  transform: translateY(3px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft) var(--delay-payment-wordmark),
+    transform var(--dur-slow) var(--ease-out-soft) var(--delay-payment-wordmark);
+}
+
+.rejected-animation-rejected .rejected-animation-wordmark {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rejected-animation-wordmark-pay {
+  fill: var(--primary);
+  transition: fill var(--dur-base) var(--ease-out-soft) var(--delay-payment-wordmark);
+}
+
+.rejected-animation-rejected .rejected-animation-wordmark-pay {
+  fill: var(--danger);
+}
+
+.blocked-animation {
+  width: min(100%, 28rem);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.blocked-animation-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-ui);
+}
+
+.blocked-animation-glow,
+.blocked-animation-shield,
+.blocked-animation-prohibit-ring,
+.blocked-animation-wave {
+  transform-box: view-box;
+  transform-origin: 360px 230px;
+}
+
+.blocked-animation-glow {
+  transition:
+    opacity var(--dur-payment-glow) var(--ease-out-soft),
+    transform var(--dur-payment-glow) var(--ease-out-soft);
+}
+
+.blocked-animation-glow-blue {
+  opacity: 0.45;
+}
+
+.blocked-animation-glow-red {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.blocked-animation-intercept .blocked-animation-glow-blue,
+.blocked-animation-blocked .blocked-animation-glow-blue {
+  opacity: 0;
+}
+
+.blocked-animation-intercept .blocked-animation-glow-red,
+.blocked-animation-blocked .blocked-animation-glow-red {
+  opacity: 0.8;
+  transform: scale(1.08);
+}
+
+.blocked-animation-wave {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 2;
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+.blocked-animation-blocked .blocked-animation-wave-one {
+  animation: blocked-animation-wave var(--dur-payment-wave) var(--ease-out-soft) var(--delay-payment-wave) forwards;
+}
+
+.blocked-animation-blocked .blocked-animation-wave-two {
+  stroke-width: 1.25;
+  animation: blocked-animation-wave var(--dur-payment-wave-secondary) var(--ease-out-soft) var(--delay-payment-wave-secondary) forwards;
+}
+
+.blocked-animation-shield {
+  transition: transform var(--dur-payment-disc-fade) var(--ease-spring);
+}
+
+.blocked-animation-blocked .blocked-animation-shield {
+  transform: scale(1.04);
+}
+
+.blocked-animation-frame {
+  fill: color-mix(in srgb, var(--surface-2) 85%, transparent);
+  stroke: color-mix(in srgb, var(--primary) 30%, var(--border));
+  stroke-width: 3;
+  transition:
+    fill var(--dur-base) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft);
+}
+
+.blocked-animation-intercept .blocked-animation-frame,
+.blocked-animation-blocked .blocked-animation-frame {
+  fill: color-mix(in srgb, var(--danger-soft) 65%, var(--surface));
+  stroke: color-mix(in srgb, var(--danger) 55%, var(--border));
+}
+
+.blocked-animation-trace {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 34 66;
+}
+
+.blocked-animation-checking .blocked-animation-trace {
+  animation: blocked-animation-trace var(--dur-payment-orbit) var(--ease-linear) infinite;
+}
+
+.blocked-animation-intercept .blocked-animation-trace {
+  stroke: var(--danger);
+  stroke-dasharray: 100 0;
+}
+
+.blocked-animation-blocked .blocked-animation-trace {
+  opacity: 0;
+}
+
+.blocked-animation-fill {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 360px 230px;
+  transform: scale(0.15);
+  transition:
+    opacity var(--dur-payment-disc-fade) var(--ease-out-soft),
+    transform var(--dur-payment-disc) var(--ease-spring);
+}
+
+.blocked-animation-blocked .blocked-animation-fill {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.blocked-animation-payment {
+  transform-box: view-box;
+  transform-origin: 360px 228px;
+}
+
+.blocked-animation-checking .blocked-animation-payment {
+  animation: blocked-animation-pulse var(--dur-status-pulse) var(--ease-in-out) infinite;
+}
+
+.blocked-animation-payment-circle {
+  fill: color-mix(in srgb, var(--primary) 16%, transparent);
+  stroke: var(--accent-blue);
+  stroke-width: 2.2;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft);
+}
+
+.blocked-animation-payment-mark {
+  fill: none;
+  stroke: var(--accent-blue);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    stroke var(--dur-base) var(--ease-out-soft);
+}
+
+.blocked-animation-intercept .blocked-animation-payment {
+  transform: scale(0.95);
+}
+
+.blocked-animation-intercept .blocked-animation-payment-circle {
+  opacity: 0.25;
+  stroke: var(--danger);
+}
+
+.blocked-animation-intercept .blocked-animation-payment-mark {
+  stroke: var(--danger);
+}
+
+.blocked-animation-blocked .blocked-animation-payment {
+  transform: scale(0.92);
+}
+
+.blocked-animation-blocked .blocked-animation-payment-circle {
+  opacity: 0;
+}
+
+.blocked-animation-blocked .blocked-animation-payment-mark {
+  stroke: var(--danger-contrast);
+  opacity: 0.35;
+}
+
+.blocked-animation-prohibit-ring,
+.blocked-animation-prohibit-slash {
+  fill: none;
+  stroke: var(--danger-contrast);
+  stroke-width: 6.5;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.blocked-animation-prohibit-ring {
+  transform: rotate(-90deg);
+  transition: stroke-dashoffset var(--dur-status-check) var(--ease-out-soft) var(--delay-payment-check);
+}
+
+.blocked-animation-prohibit-slash {
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-status-check) var(--ease-out-soft) var(--delay-status-check);
+}
+
+.blocked-animation-blocked .blocked-animation-prohibit-ring,
+.blocked-animation-blocked .blocked-animation-prohibit-slash {
+  stroke-dashoffset: 0;
+}
+
+.blocked-animation-spark {
+  opacity: 0;
+}
+
+.blocked-animation-blocked .blocked-animation-spark {
+  animation: blocked-animation-spark var(--dur-reject-spark) var(--ease-out-soft) var(--delay-status-particle) forwards;
+}
+
+.blocked-animation-wordmark {
+  fill: var(--text);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -1.4px;
+  opacity: 0.4;
+  transform: translateY(6px);
+  transition:
+    opacity var(--dur-payment-wordmark) var(--ease-out-soft) var(--delay-payment-wordmark),
+    transform var(--dur-payment-wordmark) var(--ease-out-soft) var(--delay-payment-wordmark);
+}
+
+.blocked-animation-blocked .blocked-animation-wordmark {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.blocked-animation-wordmark-pay {
+  fill: var(--primary);
+  transition: fill var(--dur-base) var(--ease-out-soft) var(--delay-payment-wordmark);
+}
+
+.blocked-animation-blocked .blocked-animation-wordmark-pay {
+  fill: var(--danger);
+}
+
+@keyframes blocked-animation-trace {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes blocked-animation-pulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.88; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes blocked-animation-wave {
+  0% { opacity: 0.85; transform: scale(0.96); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+
+@keyframes blocked-animation-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--blocked-tx), var(--blocked-ty)) scale(1); }
+}
+
+.transaction-status-blocked,
+.transaction-status-rejected {
+  --status-color: var(--danger);
+  --status-soft: var(--danger-soft);
+}
+
+.transaction-status-rejected {
+  --status-color: var(--text-muted);
+  --status-soft: var(--surface-2);
+}
+
+.transaction-status-visual {
+  position: relative;
+  display: grid;
+  width: 7rem;
+  height: 7rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--status-color);
+}
+
+.transaction-status-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.status-orbit,
+.status-ripple,
+.status-clock-face {
+  fill: none;
+  stroke: currentColor;
+}
+
+.status-orbit {
+  stroke-dasharray: 270;
+  stroke-dashoffset: 270;
+  animation: status-draw var(--dur-status-draw) var(--ease-out-soft) forwards;
+}
+
+.status-ripple {
+  fill: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: status-ripple var(--dur-status-ripple) var(--ease-out-soft) var(--delay-status-ripple) both;
+}
+
+.status-shield {
+  fill: color-mix(in srgb, var(--status-color) 10%, var(--surface));
+  stroke: currentColor;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: status-draw var(--dur-status-draw) var(--ease-out-soft) var(--delay-status-shield) forwards;
+}
+
+.status-check,
+.status-cross {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: status-draw var(--dur-status-check) var(--ease-out-soft) var(--delay-status-check) forwards;
+}
+
+.transaction-status-completed .status-check {
+  stroke-width: 5;
+}
+
+.transaction-status-completed .status-shield {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    status-draw var(--dur-status-draw) var(--ease-out-soft) var(--delay-status-shield) forwards,
+    status-settle var(--dur-status-settle) var(--ease-spring) var(--delay-status-settle) both;
+}
+
+.status-orbit-dashed {
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: 0;
+  animation:
+    status-rotate var(--dur-status-spin) linear infinite,
+    status-orbit-pulse var(--dur-status-pulse) var(--ease-in-out) infinite,
+    status-fade-in var(--dur-status-draw) var(--ease-out-soft) both;
+}
+
+.status-lock {
+  fill: var(--status-soft);
+  stroke: currentColor;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.status-lock-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.status-clock-face {
+  fill: var(--status-soft);
+}
+
+.status-clock-hand {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: clock-turn var(--dur-status-clock) linear infinite;
+}
+
+.transaction-status-blocked .transaction-status-svg {
+  animation: status-shake var(--dur-status-shake) var(--ease-out-soft) 250ms 1;
+}
+
+.status-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.status-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  opacity: 0;
+  animation: status-particle var(--dur-status-particle) var(--ease-out-soft) var(--delay-status-particle) both;
+}
+
+.status-particle:nth-child(2) { --particle-angle: 45deg; }
+.status-particle:nth-child(3) { --particle-angle: 90deg; }
+.status-particle:nth-child(4) { --particle-angle: 135deg; }
+.status-particle:nth-child(5) { --particle-angle: 180deg; }
+.status-particle:nth-child(6) { --particle-angle: 225deg; }
+.status-particle:nth-child(7) { --particle-angle: 270deg; }
+.status-particle:nth-child(8) { --particle-angle: 315deg; }
+
+.status-particle:first-child {
+  --particle-angle: 0deg;
+}
+
+.transaction-status-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: var(--space-3);
+}
+
+.transaction-status-copy > strong {
+  color: var(--status-color);
+  font-size: 1.05rem;
+}
+
+.transaction-receipt {
+  display: grid;
+  gap: var(--space-2);
+  animation: fade-rise var(--dur-base) var(--ease-out-soft) var(--delay-status-receipt) both;
+}
+
+.transaction-receipt-amount {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 450;
+}
+
+.transaction-receipt-receiver {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.transaction-receipt-receiver strong {
+  color: var(--text);
+}
+
+.transaction-receipt-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.transaction-receipt-details div {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.transaction-receipt-details dt {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
+.transaction-receipt-details dd {
+  overflow: hidden;
+  margin: 0;
+  color: var(--text);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+.transaction-status-compact {
+  min-width: 0;
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.transaction-status-compact .transaction-status-visual {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.transaction-record-heading .transaction-status-compact .transaction-status-visual {
+  width: clamp(6rem, 14vw, 12rem);
+  height: clamp(6rem, 14vw, 12rem);
+}
+
+.transaction-status-compact .transaction-status-copy {
+  gap: var(--space-1);
+}
+
+.transaction-status-compact .transaction-status-copy > strong {
+  font-size: 0.8rem;
+}
+
+.transaction-status-compact .transaction-receipt {
+  gap: var(--space-1);
+}
+
+.transaction-status-compact .transaction-receipt-amount {
+  font-size: 1rem;
+}
+
+.transaction-status-compact .transaction-receipt-details {
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding-top: var(--space-2);
+}
+
+.transaction-status-compact .transaction-receipt-details div {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.transaction-record-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.transaction-record-heading .card-heading {
+  min-width: 0;
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.transaction-status-header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.transaction-id {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-timeline {
+  display: grid;
+  gap: 0;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-timeline-item {
+  position: relative;
+  display: grid;
+  min-height: 4.5rem;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.status-timeline-item:not(:last-child)::before {
+  position: absolute;
+  top: 1.25rem;
+  bottom: 0;
+  left: 0.55rem;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+
+.status-timeline-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary-contrast);
+  background: var(--surface);
+}
+
+.status-timeline-complete .status-timeline-mark,
+.status-timeline-current .status-timeline-mark {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.status-timeline-mark svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.status-timeline-copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.status-timeline-copy strong {
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.status-timeline-copy span,
+.status-timeline time {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.party-card {
+  min-height: 5rem;
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.party-card-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.party-card-identity > div {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.party-card-identity a {
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.party-card-identity a:hover {
+  color: var(--primary);
+}
+
+.detail-grid {
+  gap: var(--space-3);
+}
+
+.detail-item {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.detail-item span {
+  color: var(--text-muted);
+}
+
+.detail-item strong {
+  color: var(--text);
+}
+
+.reason-list {
+  color: var(--text-muted);
+}
+
+.risk-meter-wrap,
+.feature-json {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.risk-meter {
+  background: var(--border);
+}
+
+.otp-form {
+  gap: var(--space-4);
+}
+
+.otp-demo-box {
+  padding: var(--space-4);
+  border-color: color-mix(in srgb, var(--success) 35%, var(--border));
+  border-radius: var(--radius-card);
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.otp-code-field {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.otp-code-visual {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(var(--space-1), 2vw, var(--space-3));
+}
+
+.otp-code-visual span {
+  display: grid;
+  min-width: 0;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  background: var(--surface-2);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  transition:
+    border-color var(--dur-fast) var(--ease-out-soft),
+    background-color var(--dur-fast) var(--ease-out-soft),
+    box-shadow var(--dur-fast) var(--ease-out-soft);
+}
+
+.otp-code-visual .otp-code-filled {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: var(--primary-soft);
+}
+
+.otp-code-field:focus-within .otp-code-visual span {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+
+.otp-code-field:focus-within .otp-code-visual .otp-code-current {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.otp-code-input {
+  position: absolute;
+  top: 1.85rem;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  opacity: 0.01;
+  cursor: text;
+}
+
+.otp-code-input:focus {
+  box-shadow: none;
+}
+
+.otp-code-input:focus-visible {
+  outline: none;
+}
+
+.otp-code-field .field-error {
+  margin-top: var(--space-1);
+}
+
+.history-type-filters {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
+
+.history-type-filter {
+  min-height: var(--target-touch);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  transition:
+    color var(--dur-fast) var(--ease-out-soft),
+    background-color var(--dur-fast) var(--ease-out-soft),
+    box-shadow var(--dur-fast) var(--ease-out-soft);
+}
+
+.history-type-filter[aria-pressed='true'] {
+  color: var(--primary);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.filter-bar {
+  grid-template-columns: minmax(12rem, 1.2fr) repeat(3, minmax(8rem, 1fr)) auto;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.history-date-heading th {
+  padding: var(--space-4) var(--space-3) var(--space-2);
+  color: var(--primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.history-date-heading th {
+  border-top: 1px solid var(--border);
+}
+
+.transaction-table {
+  color: var(--text);
+}
+
+.transaction-table th {
+  color: var(--text-muted);
+}
+
+.transaction-table td {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.transaction-table tr {
+  transition: background-color var(--dur-fast) var(--ease-out-soft);
+}
+
+.transaction-table tbody tr:not(.history-date-heading):hover {
+  background: var(--surface-2);
+}
+
+.transaction-table .transaction-person strong a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.transaction-table .transaction-person strong a:hover {
+  color: var(--primary);
+}
+
+.transaction-table .transaction-amount {
+  white-space: nowrap;
+}
+
+.transaction-table .details-link {
+  min-height: var(--target-touch);
+  display: inline-flex;
+  align-items: center;
+}
+
+.transaction-risk .reason-list {
+  margin-top: var(--space-2);
+}
+
+.risk-meter-wrap {
+  width: 100%;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+}
+
+.risk-meter {
+  height: 0.55rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+
+.risk-meter > span {
+  transition: width var(--dur-slow) var(--ease-out-soft);
+}
+
+@media (max-width: 1050px) {
+  .filter-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-grid,
+  .two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recent-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .recent-row .transaction-person {
+    grid-column: 1;
+  }
+
+  .recent-row .trust-badge {
+    justify-self: end;
+  }
+
+  .recent-row .status-badge {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .recent-row .transaction-amount {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .trust-card {
+    min-height: 14rem;
+  }
+
+  .send-card {
+    padding: var(--space-4);
+  }
+
+  .selected-receiver {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .selected-receiver .trust-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .selected-receiver .button {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .history-type-filters,
+  .filter-bar .filter-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .transaction-record-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .transaction-status-header {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .transaction-status-compact .transaction-receipt-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transaction-table tr {
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  .transaction-table td {
+    grid-template-columns: minmax(5.5rem, 0.7fr) minmax(0, 1.3fr);
+    border-color: var(--border);
+  }
+
+  .transaction-table td::before {
+    color: var(--text-muted);
+  }
+
+  .transaction-table .history-date-heading {
+    margin: 0;
+    padding: var(--space-2) 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .transaction-table .history-date-heading th {
+    padding: var(--space-3) 0;
+    border: 0;
+  }
+
+  .transaction-table td .transaction-person {
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+@media (max-width: 480px) {
+  .transaction-status {
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .transaction-status-visual {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .transaction-status-compact .transaction-status-visual {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .transaction-record-heading .transaction-status-header {
+    gap: var(--space-2);
+  }
+
+  .transaction-status-compact .transaction-receipt-details {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-receiver {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .selected-receiver .trust-badge {
+    grid-column: 2;
+  }
+
+  .selected-receiver .button {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+  }
+
+  .history-type-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .history-type-filter {
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
+    font-size: 0.7rem;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .history-type-filters,
+  .filter-bar .filter-field:first-child,
+  .filter-actions {
+    grid-column: auto;
+  }
+}
+
+@keyframes status-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes status-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes status-ripple {
+  20% {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes status-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes status-orbit-pulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes status-settle {
+  0% {
+    transform: scale(0.9);
+  }
+
+  65% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes clock-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes status-shake {
+  25%,
+  75% {
+    transform: translateX(calc(var(--space-1) * -1));
+  }
+
+  50%,
+  100% {
+    transform: translateX(var(--space-1));
+  }
+}
+
+@keyframes status-particle {
+  10% {
+    opacity: 0.85;
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(var(--particle-angle)) translateY(-2.2rem) scale(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-row,
+  .transaction-status,
+  .transaction-receipt,
+  .status-orbit,
+  .status-ripple,
+  .status-shield,
+  .status-check,
+  .status-cross,
+  .status-orbit-dashed,
+  .transaction-status-completed .status-shield,
+  .status-clock-hand,
+  .transaction-status-blocked .transaction-status-svg,
+  .status-particle {
+    animation: none;
+  }
+
+  .payment-success-animation .payment-success-orbit,
+  .payment-success-animation .payment-success-arc,
+  .payment-success-animation .payment-success-shockwave,
+  .payment-success-animation .payment-success-particle,
+  .hold-animation *,
+  .rejected-animation *,
+  .blocked-animation * {
+    animation: none;
+    transition: none;
+  }
+}

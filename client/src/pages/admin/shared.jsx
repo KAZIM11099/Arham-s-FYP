@@ -1,6 +1,7 @@
 import Alert from '../../components/Alert'
 import EmptyState from '../../components/EmptyState'
 import Loader from '../../components/Loader'
+import { SkeletonCard, SkeletonTable } from '../../components/Skeleton'
 import StatusBadge from '../../components/StatusBadge'
 
 export function AdminPageHeader({ eyebrow, title, description, children }) {
@@ -33,7 +34,15 @@ export function AdminLoadState({
   emptyMessage,
   children,
 }) {
-  if (loading) return <Loader label="Loading admin data…" />
+  if (loading) {
+    return (
+      <div className="admin-loading-state" role="status" aria-label="Loading admin data">
+        <Loader label="Loading admin data…" />
+        <SkeletonTable rows={4} columns={5} />
+        <SkeletonCard rows={2} />
+      </div>
+    )
+  }
   if (error) return <Alert type="error">{error}</Alert>
   if (empty) return <EmptyState title={emptyTitle}>{emptyMessage}</EmptyState>
   return children
@@ -44,7 +53,7 @@ export function RiskMeter({ value = 0 }) {
   const tone = score >= 0.6 ? 'danger' : score >= 0.3 ? 'warning' : 'safe'
   return (
     <span className="admin-risk">
-      <span className="admin-risk-track"><span className={`admin-risk-fill risk-${tone}`} style={{ width: `${score * 100}%` }} /></span>
+      <span className="admin-risk-track"><span className={`admin-risk-fill risk-${tone}`} style={{ '--risk-progress': score }} /></span>
       <strong>{score.toFixed(3)}</strong>
     </span>
   )

@@ -12,7 +12,12 @@ function StatusBadge({ status }) {
   const label = statusLabels[status] || status || 'Unknown'
   const statusClass = (status || 'unknown').toLowerCase().replaceAll('_', '-')
 
-  return <span className={`status-badge status-${statusClass}`}>{label}</span>
+  return (
+    <span className={`status-badge status-${statusClass}`}>
+      <span className="status-badge-dot" aria-hidden="true" />
+      <span>{label}</span>
+    </span>
+  )
 }
 
 export default StatusBadge

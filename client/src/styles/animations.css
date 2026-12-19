@@ -1,0 +1,98 @@
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-ring-pulse {
+  0% {
+    opacity: 0.15;
+    transform: scale(0.88);
+  }
+
+  45% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-wordmark-in {
+  to {
+    opacity: 1;
+    letter-spacing: 0.015em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-aura-breathe {
+  50% {
+    opacity: 0.68;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes intro-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes intro-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes intro-flash-out {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes intro-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.015);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
